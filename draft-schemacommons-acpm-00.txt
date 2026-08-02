@@ -537,9 +537,9 @@ Internet-Draft                    ACPM                         June 2026
    protocol-relevant fields are exportable as, or trivially mappable to,
    a future MCP Server Card.  Because the Server Card WG appears to have
    only just been chartered as of the cited roadmap snapshot, this
-   mapping is necessarily provisional; see PUBLISHING.md Section 0 for
-   the re-check required before any concrete compatibility claim is
-   finalized.
+   mapping is necessarily provisional; the modelcontextprotocol.io
+   roadmap should be re-checked for published Server Card text before
+   any concrete compatibility claim is finalized.
 
    The third is the Agent Bill of Materials (AgBOM) concept referenced
    by the OWASP Agent Observability Standard (AOS) project [OWASP-AOS],
@@ -831,7 +831,7 @@ Author's Address
    Bob van Bussel
    Observalytics SL
    Email: bob@observalytics.com
-   URI:   https://github.com/Observalytics-SL
+   URI:   https://schemacommons.org
 
 
 

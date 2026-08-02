@@ -548,9 +548,10 @@ CapabilityProfile (root)
         that its capability- and protocol-relevant fields are exportable as,
         or trivially mappable to, a future MCP Server Card.  Because the
         Server Card WG appears to have only just been chartered as of the
-        cited roadmap snapshot, this mapping is necessarily provisional; see
-        PUBLISHING.md Section 0 for the re-check required before any
-        concrete compatibility claim is finalized.
+        cited roadmap snapshot, this mapping is necessarily provisional;
+        the modelcontextprotocol.io roadmap should be re-checked for
+        published Server Card text before any concrete compatibility claim
+        is finalized.
       </t>
       <t>
         The third is the Agent Bill of Materials (AgBOM) concept referenced

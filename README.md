@@ -44,7 +44,7 @@ ACPM does not replace SC-006 (AAIF) or SC-013 AREG; it sits alongside them as th
 
 ## Citation, conformance, and extensibility
 
-- **Cite it.** [`CITATION.cff`](CITATION.cff) + a placeholder Zenodo DOI; see [PUBLISHING.md](PUBLISHING.md) for the arXiv / IETF Internet-Draft / W3C Community Group paths.
+- **Cite it.** [`CITATION.cff`](CITATION.cff) + a placeholder Zenodo DOI.
 - **Self-certify conformance.** Pick a level from the table below and check your profile against it; see [CONFORMANCE.md](CONFORMANCE.md). The self-certification report format is **planned, not yet shipped** — see CONFORMANCE.md for what exists today versus what's still on paper.
 - **Report issues safely.** [SECURITY.md](SECURITY.md) defines the threat model (mostly: nothing here is cryptographically enforced) and disclosure process.
 - **Extend without forking.** The `^x-` namespace and `_comment` root key (mirrored from SC-006) let tools attach metadata without breaking strict validation.
@@ -66,7 +66,6 @@ ACPM does not replace SC-006 (AAIF) or SC-013 AREG; it sits alongside them as th
 | [SPECIFICATION.md](SPECIFICATION.md) | Full specification: terminology (RFC 2119), object model, field dictionary, trust/cost/SLA/delegation model, conformance levels, mapping to prior art, references |
 | [ABSTRACT.md](ABSTRACT.md) | Structured abstract for registry submission, IETF I-D, and citation |
 | [CONFORMANCE.md](CONFORMANCE.md) | Conformance levels and the (planned) self-certification report format |
-| [PUBLISHING.md](PUBLISHING.md) | Paths to DOI, arXiv, IETF Internet-Draft, and W3C Community Group |
 | [SECURITY.md](SECURITY.md) | Threat model and vulnerability disclosure policy |
 | [CITATION.cff](CITATION.cff) | Citation metadata (GitHub "Cite this repository" + Zenodo DOI) |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |

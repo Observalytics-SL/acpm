@@ -1,6 +1,6 @@
 # SC-014 · ACPM — Agent Capability and Profile Model
 
-[![Schema Commons Standard](assets/schema-commons-badge.svg)](https://github.com/Observalytics-SL) ![Status Proposed](https://img.shields.io/badge/status-proposed-orange) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20845320.svg)](https://doi.org/10.5281/zenodo.20845320) [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
+[![Schema Commons Standard](assets/schema-commons-badge.svg)](https://github.com/Observalytics-SL) ![Status Proposed](https://img.shields.io/badge/status-proposed-orange) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20845320.svg)](https://doi.org/10.5281/zenodo.20845320) [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff) [![IETF I-D](https://img.shields.io/badge/IETF%20I--D-draft--schemacommons--acpm--00-9cf)](https://datatracker.ietf.org/doc/draft-schemacommons-acpm/) [![CI](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml/badge.svg)](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml)
 
 > **A structured capability profile for AI agents, platforms, tools, and models.** [SC-006 AAIF](https://github.com/Observalytics-SL/aaif) defines how to *run* a portable agent. [SC-013 AREG](https://github.com/Observalytics-SL/areg) defines how to *discover* one in a registry. ACPM defines what it *offers* — a machine-readable document declaring capabilities, trust posture, cost structure, SLA, and delegation rules in a form registries and orchestrators can compare directly.
 

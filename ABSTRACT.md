@@ -11,7 +11,7 @@
 
 ## One-paragraph abstract (for directories, registries, and citations)
 
-The Agent Capability and Profile Model (ACPM, SC-014) is an open, vendor-neutral JSON Schema standard for describing what an AI agent, platform, tool, or model actually offers, independent of how it is run or discovered. An ACPM document — a "capability profile" — declares a subject's identity, a dot-namespaced list of supported capabilities with a support level (native, emulated, partial, or none), the tool-invocation protocols, LLM models, and memory backends it exposes, its trust and attestation posture (including sandboxing), its pricing model and unit cost, its service-level commitments, structured delegation rules governing inbound and outbound work handoff, and its compliance posture (data residency, certifications, PII handling). ACPM profiles cross-reference SC-006 (AAIF) agent definitions and SC-013 (ARP) registry entries, and are designed to be consumed by registries, marketplaces, and orchestrators that need to compare capabilities, gate on trust, and reason about cost and SLA without bespoke per-vendor parsing. ACPM is part of Schema Commons, a family of open, CC BY 4.0 licensed data standards.
+The Agent Capability and Profile Model (ACPM, SC-014) is an open, vendor-neutral JSON Schema standard for describing what an AI agent, platform, tool, or model actually offers, independent of how it is run or discovered. An ACPM document — a "capability profile" — declares a subject's identity, a dot-namespaced list of supported capabilities with a support level (native, emulated, partial, or none), the tool-invocation protocols, LLM models, and memory backends it exposes, its trust and attestation posture (including sandboxing), its pricing model and unit cost, its service-level commitments, structured delegation rules governing inbound and outbound work handoff, and its compliance posture (data residency, certifications, PII handling). ACPM profiles cross-reference SC-006 (AAIF) agent definitions and SC-013 (AREG) registry entries, and are designed to be consumed by registries, marketplaces, and orchestrators that need to compare capabilities, gate on trust, and reason about cost and SLA without bespoke per-vendor parsing. ACPM is part of Schema Commons, a family of open, CC BY 4.0 licensed data standards.
 
 ---
 
@@ -19,7 +19,7 @@ The Agent Capability and Profile Model (ACPM, SC-014) is an open, vendor-neutral
 
 ### Problem
 
-The AI agent ecosystem has converged on two adjacent but distinct problems: how to *run* a portable agent definition (SC-006 AAIF), and how to *discover* an agent in a registry (SC-013 ARP). Neither addresses a third, equally important problem: how to describe, compare, and trust what an agent, the platform running it, the tools it calls, or the underlying model actually offers. Today this information lives in marketing pages, ad hoc vendor JSON, and free-text documentation. There is no canonical way to ask whether a subject supports a given capability at what fidelity, what trust evidence backs that claim, what it costs, what SLA applies, or under what conditions it may delegate work to or accept work from another subject. Registries and orchestrators are forced to write bespoke per-vendor parsers or to skip capability/trust/cost comparison entirely.
+The AI agent ecosystem has converged on two adjacent but distinct problems: how to *run* a portable agent definition (SC-006 AAIF), and how to *discover* an agent in a registry (SC-013 AREG). Neither addresses a third, equally important problem: how to describe, compare, and trust what an agent, the platform running it, the tools it calls, or the underlying model actually offers. Today this information lives in marketing pages, ad hoc vendor JSON, and free-text documentation. There is no canonical way to ask whether a subject supports a given capability at what fidelity, what trust evidence backs that claim, what it costs, what SLA applies, or under what conditions it may delegate work to or accept work from another subject. Registries and orchestrators are forced to write bespoke per-vendor parsers or to skip capability/trust/cost comparison entirely.
 
 ### Contribution
 
@@ -41,7 +41,7 @@ ACPM follows the same design register as SC-006: declare rather than bind (a pro
 
 ### Relationship to adjacent standards
 
-ACPM does not replace SC-006 (AAIF) or SC-013 (ARP). AAIF defines how an agent is *run*; ARP defines how an agent is *discovered* in a registry; ACPM defines what an agent, the platform running it, the tools it calls, or the underlying model *offers* — capability fidelity, trust, cost, and SLA. SC-013 registry entries may reference ACPM profiles to enrich a listing with comparable capability/cost/trust data; SC-006 agents declare `required_capabilities[]` using the same dot-namespaced vocabulary ACPM profiles use in `capabilities[].id`, so a profile can be checked against an agent's requirements directly.
+ACPM does not replace SC-006 (AAIF) or SC-013 (AREG). AAIF defines how an agent is *run*; AREG defines how an agent is *discovered* in a registry; ACPM defines what an agent, the platform running it, the tools it calls, or the underlying model *offers* — capability fidelity, trust, cost, and SLA. SC-013 registry entries may reference ACPM profiles to enrich a listing with comparable capability/cost/trust data; SC-006 agents declare `required_capabilities[]` using the same dot-namespaced vocabulary ACPM profiles use in `capabilities[].id`, so a profile can be checked against an agent's requirements directly.
 
 ACPM also sits near several narrower, single-facet efforts outside Schema Commons: draft-sunyi-hacp-protocol-00 (HACP) declares per-session risk-tier capability contracts but only for physical edge hardware; MCP's own roadmap (modelcontextprotocol.io/development/roadmap) lists a still-forming "MCP Server Cards" effort for `.well-known` discovery metadata scoped specifically to MCP servers, which an ACPM `tool` profile for an MCP server should be designed to map onto; and OWASP's Agent Bill of Materials (AgBOM, via the Agent Observability Standard project, building on CycloneDX/SPDX/SWID) inventories what an agent is built from rather than what it offers at runtime. See SPECIFICATION.md §J for the full comparison; no existing effort combines capability, trust, cost, SLA, and delegation across agent/platform/tool/model the way ACPM does.
 
@@ -66,7 +66,7 @@ AI agents · capability profile · trust and attestation · cost comparison · S
 ```bibtex
 @techreport{acpm-sc014-v1,
   title     = {Agent Capability and Profile Model (ACPM) — SC-014 v1.0.0},
-  author    = {{Schema Commons Working Group}},
+  author    = {van Bussel, Bob},
   year      = {2026},
   month     = {June},
   type      = {Proposed Standard},
@@ -80,6 +80,6 @@ AI agents · capability profile · trust and attestation · cost comparison · S
 
 ## Contact
 
-- **Issues and proposals:** https://github.com/Observalytics-SL/Frameworks/issues
+- **Issues and proposals:** https://github.com/Observalytics-SL/acpm/issues
 - **Working group:** See CONTRIBUTING.md in the repository
 - **General enquiries:** hello@observalytics.com *(forthcoming)*

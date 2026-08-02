@@ -24,7 +24,7 @@ This document is normative. Examples and tables marked *informative* are not.
 
 ## A. Purpose & scope
 
-ACPM defines a portable **capability profile**: a standalone description of what an AI agent, the platform that runs it, a tool it calls, or the underlying LLM actually offers — independent of how that subject is run (SC-006 AAIF) or discovered (SC-013 ARP). ACPM standardizes the *declaration* of capability fidelity, trust/attestation, cost, SLA, and delegation rules so that registries, marketplaces, and orchestrators can compare and match subjects without bespoke per-vendor parsing.
+ACPM defines a portable **capability profile**: a standalone description of what an AI agent, the platform that runs it, a tool it calls, or the underlying LLM actually offers — independent of how that subject is run (SC-006 AAIF) or discovered (SC-013 AREG). ACPM standardizes the *declaration* of capability fidelity, trust/attestation, cost, SLA, and delegation rules so that registries, marketplaces, and orchestrators can compare and match subjects without bespoke per-vendor parsing.
 
 **In scope:** subject identity; capability support levels; tool/model/memory inventories; trust and attestation; cost structure; SLA commitments; delegation rules between subjects; compliance posture; provenance.
 
@@ -204,8 +204,8 @@ At least one of `target.profile_id`, `target.capability_id`, or `target.trust_le
 ACPM does not replace either standard:
 
 - **SC-006 (AAIF)** defines how an agent is *run*: identity, model routing, orchestration, tools, memory, runtime policy. An AAIF agent declares `agent.required_capabilities[]` — capabilities it *needs*. An ACPM profile declares `capabilities[]` — capabilities a subject *offers*. The two arrays SHOULD share the same dot-namespaced vocabulary so a consumer can compute `needed - offered` directly. ACPM profiles SHOULD reference the AAIF agent they describe via `subject.sc_refs[]` (`{"standard": "SC-006", "id": "<agent_id>"}`).
-- **SC-013 (ARP)** defines how an agent is *discovered* in a registry. A registry entry's `required_capabilities` MAY point at an ACPM profile's `capabilities[].id` values, and a registry entry SHOULD link to the ACPM `profile_id` that describes the listed agent/platform, so a consumer can pull comparable capability/trust/cost/SLA data without the registry itself having to carry that data.
-- Neither AAIF nor ARP requires ACPM. A document can validate against AAIF or ARP with no ACPM profile in existence; ACPM is additive context, not a dependency.
+- **SC-013 (AREG)** defines how an agent is *discovered* in a registry. A registry entry's `required_capabilities` MAY point at an ACPM profile's `capabilities[].id` values, and a registry entry SHOULD link to the ACPM `profile_id` that describes the listed agent/platform, so a consumer can pull comparable capability/trust/cost/SLA data without the registry itself having to carry that data.
+- Neither AAIF nor AREG requires ACPM. A document can validate against AAIF or AREG with no ACPM profile in existence; ACPM is additive context, not a dependency.
 
 ---
 
@@ -318,8 +318,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the field-by-field breakdown of this initia
 
 ## L. FAQ
 
-**Does ACPM replace AAIF or ARP?**
-No. AAIF (SC-006) defines how to run an agent; ARP (SC-013) defines how to discover one in a registry. ACPM defines what a subject offers — capabilities, trust, cost, SLA, delegation. They compose; none of the three requires the others to be useful on its own.
+**Does ACPM replace AAIF or AREG?**
+No. AAIF (SC-006) defines how to run an agent; AREG (SC-013) defines how to discover one in a registry. ACPM defines what a subject offers — capabilities, trust, cost, SLA, delegation. They compose; none of the three requires the others to be useful on its own.
 
 **Can a profile lie about its `trust.level`?**
 Yes, nothing in the schema prevents it. ACPM specifies the *shape* of a trust claim, not a verification mechanism. A consuming platform that needs assurance MUST do its own verification (checking `attestation.evidence_url`, requiring a signature it can verify, etc.). See SECURITY.md.

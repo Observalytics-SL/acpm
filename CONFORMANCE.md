@@ -47,4 +47,4 @@ Add a row to [ADOPTERS.md](ADOPTERS.md) describing which level you're claiming a
 
 ## Conformance changes between versions
 
-A profile's `sc_version` names the ACPM schema version it targets. Every change is SemVer (see the root [GOVERNANCE.md](../GOVERNANCE.md)); a MINOR bump never invalidates an existing conformant profile.
+A profile's `sc_version` names the ACPM schema version it targets. Every change follows SemVer; a MINOR bump never invalidates an existing conformant profile.

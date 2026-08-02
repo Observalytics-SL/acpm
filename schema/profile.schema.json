@@ -103,7 +103,7 @@
         },
         "sc_refs": {
           "type": "array",
-          "description": "Cross-references to other Schema Commons documents this profile describes or relates to (e.g. an SC-006 AAIF agent_id or an SC-013 ARP registry entry id).",
+          "description": "Cross-references to other Schema Commons documents this profile describes or relates to (e.g. an SC-006 AAIF agent_id or an SC-013 AREG registry entry id).",
           "items": {
             "type": "object",
             "required": ["standard", "id"],
@@ -115,7 +115,7 @@
               },
               "id": {
                 "type": "string",
-                "description": "Identifier within that standard's document (e.g. an AAIF agent_id UUID, or an ARP registry entry id)."
+                "description": "Identifier within that standard's document (e.g. an AAIF agent_id UUID, or an AREG registry entry id)."
               }
             }
           }
@@ -125,7 +125,7 @@
 
     "capabilities": {
       "type": "array",
-      "description": "What the subject actually supports, and to what degree. Capability ids SHOULD use the same dot-namespaced vocabulary as SC-006 AAIF's required_capabilities[] (e.g. 'tool.mcp', 'memory.vector', 'orchestration.parallel') so AAIF agents and ARP registry entries can match against ACPM profiles without translation.",
+      "description": "What the subject actually supports, and to what degree. Capability ids SHOULD use the same dot-namespaced vocabulary as SC-006 AAIF's required_capabilities[] (e.g. 'tool.mcp', 'memory.vector', 'orchestration.parallel') so AAIF agents and AREG registry entries can match against ACPM profiles without translation.",
       "items": {
         "type": "object",
         "required": ["id", "support"],

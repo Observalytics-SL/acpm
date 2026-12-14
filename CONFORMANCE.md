@@ -12,7 +12,7 @@
 | Tooled | Basic + `capabilities[]` non-empty. |
 | Trusted | Tooled + `trust.level` is one of `verified`, `attested`, `enterprise`. |
 | Priced | Trusted + `cost_profile` present. |
-| Enterprise | Priced + `sla` present + `compliance` present + `provenance.signature` present. |
+| Enterprise | Priced + `sla` present + `compliance` present + a signature present: `provenance.signatures[]` or, for profiles written before 1.1, `provenance.signature`. |
 
 Most profiles should target **Tooled** or **Trusted** first. **Enterprise** requires committing to SLA and compliance disclosure and a signature field — don't claim it speculatively.
 
@@ -32,7 +32,8 @@ Unlike SC-006, which has a working `schema/conformance-report.schema.json`, a `/
 
 - **Planned:** `schema/conformance-report.schema.json` — a machine-readable report naming the claimed level, the subject's `profile_id`, and a test-suite result, publishable at a well-known path (candidate: `/.well-known/acpm-conformance.json`).
 - **Planned:** a level-predicate test corpus (`tests/conformance/valid/` and `invalid/` fixtures) comparable to ADEF's, so level claims become machine-checkable rather than self-attested by reading the table above.
-- **Not planned (by design):** any cryptographic verification of `trust.attestation` or `provenance.signature` as part of ACPM tooling itself — see [SECURITY.md](SECURITY.md). ACPM defines the *shape* of these claims; verifying them is a consuming platform's responsibility.
+- **Available since 1.1:** `tools/check_track_record.py` compares a profile's `track_record[]` with the outcome summaries it cites. Signatures in `provenance.signatures[]` are made and verified with the SC-006 reference tooling (`python -m adef sign`, `verify`).
+- **Not planned (by design):** deciding which keys to trust, or verifying `trust.attestation` — see [SECURITY.md](SECURITY.md). That is a consuming platform's responsibility.
 
 If you need the report format or test corpus now, open an issue — it is the most-requested next increment for this standard.
 

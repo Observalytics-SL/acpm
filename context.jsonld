@@ -94,6 +94,9 @@
     "created_at":  { "@id": "dcterms:created", "@type": "xsd:dateTime" },
     "updated_at":  { "@id": "dcterms:modified", "@type": "xsd:dateTime" },
     "license":     { "@id": "dcterms:license", "@type": "@id" },
-    "signature":   { "@id": "acpm:signature" }
+    "signature":   { "@id": "acpm:signature" },
+    "signatures":  { "@id": "acpm:signatures",  "@container": "@set" },
+    "track_record": { "@id": "acpm:trackRecord", "@container": "@set" },
+    "identifiers": { "@id": "acpm:identifiers", "@container": "@set" }
   }
 }

@@ -17,3 +17,5 @@ jobs:
         run: pip install jsonschema
       - name: Validate examples against schema
         run: python tools/validate.py
+      - name: Track record, identifiers and the other 1.1 fields
+        run: python tools/test_track_record.py

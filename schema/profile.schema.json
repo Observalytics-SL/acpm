@@ -4,7 +4,7 @@
   "title": "ACPM Capability Profile",
   "description": "Agent Capability and Profile Model v1 (SC-014) — a portable, vendor-neutral 'spec sheet' describing what an AI agent, platform, tool, or model actually offers: capability support level, trust/attestation, cost, SLA, and delegation rules. Lets registries, marketplaces, and orchestrators compare and match agents/platforms/tools/models without bespoke per-vendor parsing.",
   "x-sc-standard": "SC-014",
-  "x-sc-version": "1.0.1",
+  "x-sc-version": "1.1.0",
   "type": "object",
   "required": ["sc_standard", "subject"],
   "additionalProperties": false,
@@ -63,7 +63,7 @@
     "sc_version": {
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$",
-      "default": "1.0.0",
+      "default": "1.1.0",
       "description": "ACPM schema version this document conforms to."
     },
     "profile_id": {
@@ -100,6 +100,41 @@
           "type": "string",
           "format": "uri",
           "description": "Canonical URL for the subject's documentation or product page."
+        },
+        "identifiers": {
+          "type": "array",
+          "description": "Identifiers of the subject in other systems, so that a profile can be tied to the thing it describes. Introduced in 1.1.",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "value"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "a2a_agent_card",
+                  "mcp_server_card",
+                  "wimse",
+                  "spiffe",
+                  "did",
+                  "custom"
+                ],
+                "description": "'a2a_agent_card': URL of an A2A Agent Card; 'mcp_server_card': URL of an MCP Server Card; 'wimse': a WIMSE workload identifier; 'spiffe': a SPIFFE ID; 'did': a Decentralized Identifier; 'custom': anything else, named in 'scheme'."
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The identifier or URL."
+              },
+              "scheme": {
+                "type": "string",
+                "description": "Name of the identifier scheme when type is 'custom'."
+              }
+            }
+          }
         },
         "sc_refs": {
           "type": "array",
@@ -366,6 +401,11 @@
       "description": "Service-level commitments and observed/targeted performance.",
       "additionalProperties": false,
       "properties": {
+        "basis": {
+          "type": "string",
+          "enum": ["committed", "observed"],
+          "description": "Whether the figures in this block are contractual commitments or measurements of past performance. Introduced in 1.1; a profile without it leaves the question open."
+        },
         "uptime_pct": {
           "type": "number",
           "minimum": 0,
@@ -449,6 +489,118 @@
       }
     },
 
+    "track_record": {
+      "type": "array",
+      "description": "Observed results of the subject, each taken from an SC-006 outcome summary: for one outcome contract and one period, how many runs there were and how many an independent check verified, found not achieved, or could not confirm. Introduced in 1.1. See SPECIFICATION §N.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contract_id",
+          "period",
+          "runs_total",
+          "verdicts"
+        ],
+        "properties": {
+          "contract_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The id of the outcome contract in the subject's SC-006 agent definition."
+          },
+          "expected_outcome": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The contract's expected outcome, in words, for readers who do not have the definition."
+          },
+          "agent_version": {
+            "type": "string",
+            "description": "If present, only runs of this version of the agent were counted."
+          },
+          "period": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "description": "Runs that started at or after start and before end.",
+            "properties": {
+              "start": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "end": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "runs_total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Runs in the period to which the contract applied, with or without an outcome record."
+          },
+          "verdicts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "verified",
+              "not_achieved",
+              "unable_to_confirm"
+            ],
+            "description": "Number of outcome verification records per verdict.",
+            "properties": {
+              "verified": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "not_achieved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unable_to_confirm": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "issuer": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "id"
+            ],
+            "description": "Who compiled the outcome summary.",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "operator",
+                  "verifier",
+                  "third_party"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "summary_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Where the SC-006 outcome summary that these figures come from can be fetched."
+          },
+          "summary_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$",
+            "description": "SHA-256 over the RFC 8785 canonical JSON of that outcome summary without its signature fields."
+          }
+        }
+      }
+    },
+
     "compliance": {
       "type": "object",
       "description": "Regulatory and data-handling posture.",
@@ -459,7 +611,7 @@
           "description": "Regions in which the subject can guarantee data is stored/processed.",
           "items": {
             "type": "string",
-            "enum": ["EU", "US", "UK", "APAC", "custom"]
+            "enum": ["global", "EU", "US", "UK", "APAC", "custom"]
           },
           "uniqueItems": true
         },
@@ -470,8 +622,8 @@
         },
         "pii_handling": {
           "type": "string",
-          "enum": ["none", "redact", "encrypt", "forbidden"],
-          "description": "How the subject handles personally identifiable information."
+          "enum": ["none", "detect", "anonymize", "redact", "encrypt", "reject", "forbidden"],
+          "description": "How the subject handles personally identifiable information. 'detect', 'anonymize' and 'reject' were added in 1.1 and have the meaning of the same values of compliance.pii_handling in SC-006. 'redact' is a form of 'anonymize', and 'forbidden' is the pre-1.1 spelling of 'reject'."
         }
       }
     },
@@ -501,7 +653,18 @@
         },
         "signature": {
           "type": "string",
-          "description": "Optional base64-encoded cryptographic signature over the canonical JSON of this document. Advisory only — ACPM does not itself enforce or verify signatures; a consuming platform that chooses to verify it gains correspondingly more assurance. See SECURITY.md."
+          "deprecated": true,
+          "description": "Deprecated since 1.1 in favour of signatures[], which names the key and the algorithm. Base64-encoded signature over the canonical JSON of this document."
+        },
+        "signatures": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]+\\.\\.[A-Za-z0-9_-]+$"
+          },
+          "description": "Signatures over the RFC 8785 canonical JSON of this document without its signature fields, in the format of SC-006 (SPECIFICATION §F): each entry is a JSON Web Signature in compact form with a detached payload, whose protected header names the algorithm (alg) and the key (kid). Introduced in 1.1."
         }
       }
     }

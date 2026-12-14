@@ -1,6 +1,6 @@
 # SC-014 · ACPM — Agent Capability and Profile Model — Specification
 
-- **Standard:** SC-014 · **Acronym:** ACPM · **Version:** 1.0.1 (Proposed) · **License:** CC BY 4.0
+- **Standard:** SC-014 · **Acronym:** ACPM · **Version:** 1.1.0 (Proposed) · **License:** CC BY 4.0
 
 ---
 
@@ -39,7 +39,7 @@ ACPM defines a portable **capability profile**: a standalone description of what
 3. **Composable, not coupled** — ACPM cross-references SC-006 and SC-013 documents via `sc_refs[]` but does not import or extend their schemas. Each standard can evolve independently.
 4. **Comparable by construction** — every offer-side concept (capability support, trust level, cost, SLA) uses a closed, ordered, or structured vocabulary rather than free text, so two profiles can be diffed or ranked mechanically.
 5. **Strict by default, extensible at the edges** — `additionalProperties: false` everywhere, with a reserved `x-`/`_comment` escape hatch at the document root (§H-equivalent, copied from ADEF §W).
-6. **Honest about enforceability** — fields like `provenance.signature` and `trust.attestation` are advisory unless a consuming platform independently verifies them. The spec says so explicitly rather than implying cryptographic guarantees it does not provide.
+6. **Honest about enforceability** — fields like `provenance.signatures[]`, `trust.attestation` and `track_record[]` are claims until a consuming platform checks them. The spec says so explicitly rather than implying cryptographic guarantees it does not provide.
 
 ---
 
@@ -48,11 +48,12 @@ ACPM defines a portable **capability profile**: a standalone description of what
 ```
 CapabilityProfile (root)
 ├── sc_standard        "SC-014" (required)
-├── sc_version         string (semver, default "1.0.0")
+├── sc_version         string (semver, default "1.1.0")
 ├── profile_id          (UUID)
 └── subject              (required)
     ├── subject_type     agent | platform | tool | model
     ├── name / vendor / version / homepage
+    ├── identifiers[]     ← A2A Agent Card, MCP Server Card, WIMSE, SPIFFE, DID (1.1)
     └── sc_refs[]         ← cross-references to SC-006 / SC-013 / other SC docs
 ├── capabilities[]        ← id, support level, version_constraint, notes
 ├── tools[]                ← protocol, concurrency, auth_methods
@@ -66,13 +67,15 @@ CapabilityProfile (root)
 │   ├── pricing_model      free | usage_based | subscription | tiered | custom
 │   ├── currency / unit_cost / free_tier
 ├── sla
+│   ├── basis              committed | observed (1.1)
 │   ├── uptime_pct / p50_latency_ms / p99_latency_ms
 │   ├── support_tier / incident_response
 ├── delegation_rules[]     ← direction, target, condition, action
+├── track_record[]         ← observed outcomes, from SC-006 outcome summaries (1.1)
 ├── compliance
 │   ├── data_residency[] / certifications[] / pii_handling
 └── provenance
-    ├── authored_by / created_at / updated_at / license / signature
+    ├── authored_by / created_at / updated_at / license / signatures[]
 ```
 
 ---
@@ -84,7 +87,7 @@ CapabilityProfile (root)
 | Field | Type | Req | Description |
 |-------|------|-----|-------------|
 | `sc_standard` | `"SC-014"` | ✓ | Standard identifier literal. |
-| `sc_version` | string (semver) | | ACPM schema version. Default `"1.0.0"`. |
+| `sc_version` | string (semver) | | ACPM schema version. Default `"1.1.0"`. |
 | `profile_id` | string (uuid) | | Globally unique profile identifier. SHOULD be stable across re-publication of the same profile. |
 
 ### subject
@@ -96,6 +99,7 @@ CapabilityProfile (root)
 | `subject.vendor` | string | | Organisation or individual producing/operating the subject. |
 | `subject.version` | string (semver) | | The subject's own version — independent of `sc_version`. |
 | `subject.homepage` | string (uri) | | Canonical documentation or product URL. |
+| `subject.identifiers[]` | array | | **v1.1** — `{type, value, scheme}`: the subject's identifiers in other systems. `type` is `a2a_agent_card`, `mcp_server_card`, `wimse`, `spiffe`, `did` or `custom` (then name it in `scheme`). |
 | `subject.sc_refs[]` | array | | `{standard, id}` — cross-references to other Schema Commons documents, e.g. `{"standard": "SC-006", "id": "<agent_id>"}` or `{"standard": "SC-013", "id": "<registry_entry_id>"}`. |
 
 ### capabilities[]
@@ -160,6 +164,7 @@ CapabilityProfile (root)
 
 | Field | Type | Description |
 |-------|------|-------------|
+| `basis` | enum | **v1.1** — `committed` (a contractual commitment) / `observed` (a measurement of past performance). Applies to the figures in this block. |
 | `uptime_pct` | number, 0–100 | Committed or observed uptime percentage. |
 | `p50_latency_ms` | number | Median response latency. |
 | `p99_latency_ms` | number | 99th-percentile response latency. |
@@ -179,13 +184,29 @@ CapabilityProfile (root)
 
 At least one of `target.profile_id`, `target.capability_id`, or `target.trust_level_min` SHOULD be present per rule — this is non-normative authoring guidance, not a structural `oneOf` requirement, so that intentionally broad "allow/deny by direction alone" rules remain expressible.
 
+### track_record[]
+
+**v1.1** — Observed results, each copied from an SC-006 outcome summary. See §N.
+
+| Field | Type | Req | Description |
+|-------|------|-----|-------------|
+| `contract_id` | string | ✓ | The outcome contract in the subject's SC-006 agent definition. |
+| `expected_outcome` | string | | The contract's expected outcome, in words. |
+| `agent_version` | string | | If present, only runs of this version were counted. |
+| `period` | object | ✓ | `{start, end}`: runs that started at or after `start` and before `end`. |
+| `runs_total` | integer | ✓ | Runs in the period to which the contract applied, with or without an outcome record. |
+| `verdicts` | object | ✓ | `{verified, not_achieved, unable_to_confirm}`: records per verdict. All three are required. |
+| `issuer` | object | | `{type, id}`: who compiled the summary; `type` is `operator`, `verifier` or `third_party`. |
+| `summary_url` | string (uri) | | Where the outcome summary can be fetched. |
+| `summary_digest` | string | | `sha256:` digest of the summary (§N). |
+
 ### compliance
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `data_residency[]` | array of enum | `EU` / `US` / `UK` / `APAC` / `custom`. |
+| `data_residency[]` | array of enum | `global` / `EU` / `US` / `UK` / `APAC` / `custom`. `global` (v1.1) means no regional restriction is offered. |
 | `certifications[]` | array of string | Free-form (e.g. `"SOC2"`, `"ISO27001"`, `"HIPAA"`). |
-| `pii_handling` | enum | `none` / `redact` / `encrypt` / `forbidden`. |
+| `pii_handling` | enum | `none` / `detect` / `anonymize` / `redact` / `encrypt` / `reject` / `forbidden`. `detect`, `anonymize` and `reject` (v1.1) have the meaning they have in SC-006; `forbidden` is the earlier spelling of `reject`. See §E. |
 
 ### provenance
 
@@ -195,7 +216,8 @@ At least one of `target.profile_id`, `target.capability_id`, or `target.trust_le
 | `created_at` | string (date-time) | ISO 8601 UTC creation timestamp. |
 | `updated_at` | string (date-time) | ISO 8601 UTC last-modified timestamp. |
 | `license` | string | SPDX ID or URL for this profile document. |
-| `signature` | string | Optional base64-encoded signature over the canonical JSON. **Advisory only** — see §F and SECURITY.md. |
+| `signatures[]` | array of string | **v1.1** — Signatures over the profile, each a detached JSON Web Signature that names its key and algorithm. See §F. |
+| `signature` | string | Deprecated since 1.1 in favour of `signatures[]`. Base64-encoded signature over the canonical JSON; names neither key nor algorithm. |
 
 ---
 
@@ -204,6 +226,19 @@ At least one of `target.profile_id`, `target.capability_id`, or `target.trust_le
 ACPM does not replace either standard:
 
 - **SC-006 (ADEF)** defines how an agent is *run*: identity, model routing, orchestration, tools, memory, runtime policy. An ADEF agent declares `agent.required_capabilities[]` — capabilities it *needs*. An ACPM profile declares `capabilities[]` — capabilities a subject *offers*. The two arrays SHOULD share the same dot-namespaced vocabulary so a consumer can compute `needed - offered` directly. ACPM profiles SHOULD reference the ADEF agent they describe via `subject.sc_refs[]` (`{"standard": "SC-006", "id": "<agent_id>"}`).
+
+  The compliance fields can be compared in the same way since 1.1:
+
+  | An ADEF agent declares | A profile satisfies it with |
+  |------------------------|-----------------------------|
+  | `compliance.data_residency: "EU"` (or `US`, `UK`, `APAC`) | that region in `compliance.data_residency[]` |
+  | `compliance.data_residency: "global"` | any profile |
+  | `compliance.pii_handling: "detect"` | `detect`, `anonymize`, `redact`, `encrypt` or `reject` |
+  | `compliance.pii_handling: "anonymize"` | `anonymize` or `redact` |
+  | `compliance.pii_handling: "encrypt"` | `encrypt` |
+  | `compliance.pii_handling: "reject"` | `reject` or `forbidden` |
+
+  A value of `custom` on either side cannot be compared by a program.
 - **SC-013 (AREG)** defines how an agent is *discovered* in a registry. A registry entry's `required_capabilities` MAY point at an ACPM profile's `capabilities[].id` values, and a registry entry SHOULD link to the ACPM `profile_id` that describes the listed agent/platform, so a consumer can pull comparable capability/trust/cost/SLA data without the registry itself having to carry that data.
 - Neither ADEF nor AREG requires ACPM. A document can validate against ADEF or AREG with no ACPM profile in existence; ACPM is additive context, not a dependency.
 
@@ -225,7 +260,11 @@ ACPM does not replace either standard:
 
 - A profile MAY claim any `trust.level` without external verification. ACPM places no technical barrier in front of an inflated claim — see SECURITY.md for the resulting threat model.
 - A consuming platform that gates on `trust.level` SHOULD additionally check that `trust.attestation.expires_at` (if present) has not passed before relying on an `attested` or `enterprise` claim.
-- `provenance.signature`, if present, is a signature over the canonical JSON of the document. ACPM does **not** mandate a signature scheme, a key-distribution mechanism, or verification behaviour. A consuming platform MAY choose to verify it against an out-of-band public key it trusts; until it does, the signature is informational only.
+- `provenance.signatures[]` (v1.1) uses the signature format of SC-006 (its SPECIFICATION §AC): each entry is a JSON Web Signature [RFC 7515] in compact form with a detached payload, `<protected header>..<signature>`. The payload is the RFC 8785 canonical JSON of the profile without `provenance.signature` and `provenance.signatures`, and without `provenance` if nothing else is in it. The protected header MUST contain `alg` and `kid`; `EdDSA` with Ed25519 MUST be supported by implementations that sign or verify.
+- A consumer verifies a signature with a key it already trusts for the publisher, obtained out of band or from a registry (SC-013). It MUST NOT take the key from the profile. A signature shows that the holder of that key published these bytes. It does not show that any claim in the profile is true.
+- Several parties can sign one profile, for example the vendor and an auditor. ACPM does not define what each signature vouches for; that is between the signer and the consumer.
+- The SC-006 reference tooling signs and verifies profiles: `python -m adef sign profile.json --key key.jwk` and `python -m adef verify profile.json --jwks keys.json`.
+- `provenance.signature`, the single string of 1.0, names neither a key nor an algorithm. It is deprecated and a consumer cannot be expected to verify it.
 - `trust.sandbox` describes the isolation the subject runs *under*, not the isolation a consumer gets when calling it remotely. A `container`-isolated subject called over an untrusted network still requires the consumer's own transport-level controls.
 
 ---
@@ -236,7 +275,7 @@ ACPM does not replace either standard:
 
 - `cost_profile.unit_cost` names exactly one billing dimension (`per` + `amount`). Subjects with multi-dimensional pricing (e.g. per-request *and* per-token) SHOULD publish the dominant or most comparable dimension and use `notes`-equivalent free text in `subject.homepage`-linked docs for the rest, or publish multiple profiles per pricing tier.
 - `cost_profile.free_tier` is additive: `included_units` per `period` are free before `unit_cost` applies.
-- `sla.uptime_pct`, `p50_latency_ms`, and `p99_latency_ms` MAY be either contractual commitments or observed historical figures. Profiles SHOULD make clear in `provenance` or out-of-band documentation which is being claimed; ACPM does not currently have a field distinguishing "committed" from "observed" — this is a known gap, see §L.
+- `sla.uptime_pct`, `p50_latency_ms`, and `p99_latency_ms` MAY be either contractual commitments or observed historical figures. `sla.basis` (v1.1) says which: `committed` or `observed`. A profile without `basis` leaves it open, and a consumer SHOULD then not assume a commitment. A subject that wants to state both publishes the commitment here and its results in `track_record[]` (§N).
 - A consumer comparing two profiles' SLA or cost data SHOULD treat differing `currency` or `unit_cost.per` values as non-comparable without external conversion.
 
 ---
@@ -266,7 +305,7 @@ The `condition` field reuses the **Condition** type defined in SC-006 ADEF SPECI
 | **Tooled** | Basic + `capabilities[]` non-empty. |
 | **Trusted** | Tooled + `trust.level` ∈ {`verified`, `attested`, `enterprise`}. |
 | **Priced** | Trusted + `cost_profile` present. |
-| **Enterprise** | Priced + `sla` present + `compliance` present + `provenance.signature` present. |
+| **Enterprise** | Priced + `sla` present + `compliance` present + a signature present: `provenance.signatures[]` or, for profiles written before 1.1, `provenance.signature`. |
 
 Levels are cumulative. A profile claiming **Enterprise** satisfies every predicate of **Basic** through **Priced** as well. As with SC-006, conformance is **self-certified**: there is no central certifying authority. See [CONFORMANCE.md](CONFORMANCE.md) for what self-certification tooling exists today (the level predicates above) versus what is planned but not yet shipped (a machine-readable conformance report format, analogous to ADEF's `conformance-report.schema.json`).
 
@@ -278,7 +317,7 @@ Before this draft is submitted anywhere, it is worth being explicit about which 
 
 The closest **domain-specific** precedent is **draft-sunyi-hacp-protocol-00** ("HACP: A Capability-Contract Protocol for AI Agents and Edge Hardware"), an individual Internet-Draft that expired in November 2026. HACP is a JSON-RPC 2.0 protocol that lets an LLM agent discover, plan, execute, observe, and audit operations against *physical edge hardware* (GPIO, I2C, UART, sensors) through a security-checked daemon. Its capability model is close in spirit to ACPM's `capabilities[]` + `trust.level`: a server registers an immutable set of tools at startup via `tool.list`, each carrying a risk level from 0 to 3, and a session is capped at a configured maximum risk level — a session "MUST NOT execute a tool whose risk_level exceeds the session's configured maximum." That is genuinely the same underlying idea ACPM generalizes — "declare what this thing can do, and at what risk/trust tier, before you rely on it" — but HACP is narrowly scoped to hardware control, statically declared with no dynamic capability negotiation, and organized around risk tiers rather than ACPM's broader trust/cost/SLA/delegation combination. HACP is cited here as a narrow, complementary precedent for capability-contract thinking, not a competing general-purpose effort.
 
-**MCP Server Cards** are the closest **discovery-metadata** precedent. The extension (SEP-2127, final, extensions track) defines a static JSON document that describes an MCP server's identity, endpoints and supported protocol versions, so that a client can find and configure a server without connecting to it. The recommended location is `<streamable-http-url>/server-card`, and an AI Catalog at `/.well-known/ai-catalog.json` can list several. Server Cards deliberately leave out tools, resources and prompts, because those can differ per user and change over time; a client obtains them from the server itself. That makes the two documents complementary: a Server Card says *where a server is and how to reach it*, while an ACPM profile says *what a subject offers and on what terms*. An ACPM `tool` profile of an MCP server shares only the identity fields with its Server Card. Publishers SHOULD keep those consistent, for example by using the Server Card's URL as `subject.homepage` or linking it through an `x-` extension key. ACPM's `capabilities[]`, `trust`, `cost_profile` and `sla` have no counterpart there.
+**MCP Server Cards** are the closest **discovery-metadata** precedent. The extension (SEP-2127, final, extensions track) defines a static JSON document that describes an MCP server's identity, endpoints and supported protocol versions, so that a client can find and configure a server without connecting to it. The recommended location is `<streamable-http-url>/server-card`, and an AI Catalog at `/.well-known/ai-catalog.json` can list several. Server Cards deliberately leave out tools, resources and prompts, because those can differ per user and change over time; a client obtains them from the server itself. That makes the two documents complementary: a Server Card says *where a server is and how to reach it*, while an ACPM profile says *what a subject offers and on what terms*. An ACPM `tool` profile of an MCP server shares only the identity fields with its Server Card. Publishers SHOULD keep those consistent, by naming the Server Card in `subject.identifiers[]` with type `mcp_server_card` (v1.1). ACPM's `capabilities[]`, `trust`, `cost_profile` and `sla` have no counterpart there.
 
 The closest **supply-chain** precedent is the **Agent Bill of Materials (AgBOM)** concept referenced by OWASP's Agent Observability Standard (AOS) project (aos.owasp.org), which proposes inventorying what an agent or system is built from — models, tools, dependencies — using existing software-supply-chain formats such as CycloneDX, SPDX, and SWID. AgBOM overlaps with ACPM's `subject`/`tools[]`/`models[]` declarative inventory angle, but its center of gravity is different: AgBOM is about supply-chain provenance and inventory (what is *inside* this thing, for vulnerability and license tracking), while ACPM is about runtime capability, trust, cost, and SLA declaration (what this thing can *do*, and under what trust and cost terms it can be relied on). The two are complementary rather than competing; an ACPM profile's `subject.sc_refs[]` MAY point at a companion AgBOM document for the supply-chain detail ACPM itself does not try to capture.
 
@@ -312,7 +351,7 @@ As of December 2026 we have not found another standard with ACPM's combination: 
 | Version | Date | Change |
 |---------|------|--------|
 | 1.0.0 | 2026-06-16 | Initial public draft. Full field dictionary: subject, capabilities, tools, models, memory, trust, cost_profile, sla, delegation_rules, compliance, provenance. Conformance levels Basic→Tooled→Trusted→Priced→Enterprise. |
-| 1.0.1 | Unreleased | Documentation only: SC-006 renamed from AAIF to ADEF, MCP and prior-art references updated (§J). The schema rules are unchanged. |
+| 1.1.0 | Unreleased | `track_record[]` with observed outcomes from SC-006 outcome summaries (§N); `provenance.signatures[]` in the signature format of SC-006 (§F); `subject.identifiers[]`; `sla.basis`; compliance values shared with SC-006 (§E). SC-006 renamed from AAIF to ADEF, MCP and prior-art references updated (§J). Backward-compatible: every 1.0 profile is a valid 1.1 profile. |
 
 See [CHANGELOG.md](CHANGELOG.md) for the field-by-field breakdown.
 
@@ -326,17 +365,49 @@ No. ADEF (SC-006) defines how to run an agent; AREG (SC-013) defines how to disc
 **Can a profile lie about its `trust.level`?**
 Yes, nothing in the schema prevents it. ACPM specifies the *shape* of a trust claim, not a verification mechanism. A consuming platform that needs assurance MUST do its own verification (checking `attestation.evidence_url`, requiring a signature it can verify, etc.). See SECURITY.md.
 
-**Why is `provenance.signature` optional and unverified by the standard itself?**
-Mandating a specific signature scheme (key format, distribution, revocation) is a separate, harder problem than describing capabilities. ACPM leaves room for a signature without prescribing how it is produced or checked, consistent with SC-006's same advisory treatment of `provenance.signature`.
+**Why does ACPM not verify signatures itself?**
+Since 1.1 it defines the format (`provenance.signatures[]`, §F), so that any consumer can check a signature with the publisher's key. It does not say which keys to trust, because that depends on the consumer: a marketplace, a procurement team and a registry will each have their own answer.
 
 **How do I describe a subject with multiple pricing tiers?**
 Publish one profile per tier, or publish the dominant tier in `cost_profile` and document the rest out-of-band via `subject.homepage`. A future MINOR version may add a `cost_profile.tiers[]` array if this becomes a common need — see the gap noted in §G.
 
-**Why isn't there a field for "committed vs. observed" SLA?**
-This is a known gap (§G). v1.0.0 ships without it to keep the schema small; track or open an issue if you need it before the next MINOR release.
+**How do I say whether my SLA figures are promises or measurements?**
+With `sla.basis` (v1.1): `committed` or `observed`. Results of the agent's actual work, as opposed to uptime and latency, go in `track_record[]` (§N).
 
 **What capability id should I use for a brand-new feature with no existing namespace?**
 Pick the closest dot-namespace prefix (`tool.*`, `memory.*`, `orchestration.*`, `vision.*`, `audio.*`, `reasoning.*`, `auth.*`, `state.*`, or a new top-level prefix) and document it in `notes`. ACPM v1.0.0 does not yet have a community registry like ADEF's `registries/` (see CHANGELOG.md and the gaps noted throughout this document) — that is a candidate for a future MINOR version.
+
+---
+
+## N. Track record
+
+**v1.1.** Optional. Capability, cost and SLA fields say what a subject offers. `track_record[]` says what it has done: for one outcome contract and one period, how many runs there were, and how many an independent check verified, found not achieved, or could not confirm.
+
+The figures are not typed in by the publisher. They come from an **outcome summary** defined by SC-006 (its SPECIFICATION §AD), which counts outcome verification records and carries a digest of them. A profile copies the summary's figures so that profiles can be compared without fetching anything, and cites the summary so that the copy can be checked.
+
+### N.1 Rules
+
+1. An entry SHOULD cite its summary with `summary_url` and `summary_digest`. An entry that cites none is an unsupported claim, and a consumer SHOULD treat it like any other self-description in the profile.
+2. `summary_digest` is the SHA-256, written as `sha256:` and 64 hexadecimal digits, over the RFC 8785 canonical JSON of the summary without its signature fields.
+3. `contract_id`, `period`, `runs_total` and `verdicts` MUST equal those of the cited summary. `agent_version`, `expected_outcome` and `issuer`, if present, MUST equal them too, and `agent_version` MUST be present if the summary has it.
+4. The three counts add up to no more than `runs_total`. The difference is the number of runs nobody checked.
+5. The summary's `agent_id` SHOULD be the SC-006 agent named in `subject.sc_refs[]`.
+6. An entry describes the past. A profile SHOULD carry the most recent period and MAY carry earlier ones; it MUST NOT merge periods into figures that no single summary states.
+
+```bash
+python tools/check_track_record.py examples/invoice-chaser-profile.json tests/track-record/outcome-summary.json
+```
+
+### N.2 Reading a track record
+
+- **Compare like with like.** Two entries are comparable only if their contracts ask for the same thing. `expected_outcome` is there so that a reader can tell.
+- **Look at who counted.** `issuer.type` is `operator` when the party running the agent compiled the summary, `verifier` when the party that did the checks did, and `third_party` for anyone else. A summary signed by a party other than the operator is stronger.
+- **Look at what was not checked.** A high share of verified runs means little if most runs have no record.
+- **A track record is not a commitment.** It does not promise future results; `sla` with `basis: committed` is where promises go.
+
+### N.3 What it does not show
+
+`runs_total` is the issuer's own statement, and an issuer who leaves out failed runs together with their records produces a summary that checks out. The digest proves that the figures match a set of records, not that the set is complete, and not that the evidence in those records is true. See SECURITY.md.
 
 ---
 
@@ -348,6 +419,9 @@ Pick the closest dot-namespace prefix (`tool.*`, `memory.*`, `orchestration.*`, 
 - **[RFC 8174]** Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, 2017.
 - **[RFC 9562]** Davis, K., Peabody, B., and P. Leach, "Universally Unique IDentifiers (UUIDs)", RFC 9562, 2024. Obsoletes RFC 4122.
 - **[JSON-SCHEMA]** Wright, A., et al., "JSON Schema: A Media Type for Describing JSON Documents", Draft 2020-12.
+- **[RFC 7515]** Jones, M., Bradley, J., and N. Sakimura, "JSON Web Signature (JWS)", RFC 7515, 2015.
+- **[RFC 8037]** Liusvaara, I., "CFRG Elliptic Curve Diffie-Hellman (ECDH) and Signatures in JSON Object Signing and Encryption (JOSE)", RFC 8037, 2017.
+- **[RFC 8785]** Rundgren, A., et al., "JSON Canonicalization Scheme (JCS)", RFC 8785, 2020.
 
 ### Informative references
 

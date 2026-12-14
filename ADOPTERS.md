@@ -47,6 +47,7 @@ If you have built a tool that reads or writes ACPM documents (validator, capabil
 
 | Tool / Library | Language | ACPM version | Description | Link |
 |----------------|----------|-------------|-------------|------|
-| `validate.py` | Python | 1.0.1 | Reference schema validator | [tools/validate.py](tools/validate.py) |
+| `validate.py` | Python | 1.1.0 | Reference schema validator | [tools/validate.py](tools/validate.py) |
+| `check_track_record.py` | Python | 1.1.0 | Compares `track_record[]` with the outcome summaries it cites | [tools/check_track_record.py](tools/check_track_record.py) |
 | *(your tool here)* | | | | |
 

@@ -23,7 +23,8 @@ Abstract
    inventory of tool protocols, models, and memory backends, a trust and
    attestation posture, a cost structure, service-level commitments,
    structured delegation rules governing inbound and outbound work
-   handoff, and a compliance posture.
+   handoff, a compliance posture, and a track record of independently
+   checked outcomes.
 
    ACPM profiles are designed to cross-reference agent definitions and
    registry entries defined by other Schema Commons standards, and to be
@@ -31,8 +32,8 @@ Abstract
    compare capabilities, gate on trust, and reason about cost and
    service levels without bespoke per-vendor parsing.  This document
    describes the ACPM data model, field semantics, conformance levels,
-   and the relationship of ACPM's trust and signature fields to actual
-   verification, which ACPM deliberately does not itself perform.
+   and the relationship of ACPM's trust, signature, and track record
+   fields to actual verification.
 
 Status of This Memo
 
@@ -49,7 +50,6 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 17 June 2027.
 
 
 
@@ -57,6 +57,8 @@ van Bussel                Expires 17 June 2027                  [Page 1]
 
 Internet-Draft                    ACPM                     December 2026
 
+
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
@@ -78,21 +80,23 @@ Table of Contents
    3.  Design Principles . . . . . . . . . . . . . . . . . . . . . .   4
    4.  ACPM Document Structure . . . . . . . . . . . . . . . . . . .   5
      4.1.  Subject Identity  . . . . . . . . . . . . . . . . . . . .   6
-     4.2.  Capabilities  . . . . . . . . . . . . . . . . . . . . . .   6
+     4.2.  Capabilities  . . . . . . . . . . . . . . . . . . . . . .   7
      4.3.  Tool, Model, and Memory Inventories . . . . . . . . . . .   7
-     4.4.  Trust and Attestation . . . . . . . . . . . . . . . . . .   7
+     4.4.  Trust and Attestation . . . . . . . . . . . . . . . . . .   8
      4.5.  Cost Profile and Service Level  . . . . . . . . . . . . .   8
-     4.6.  Delegation Rules  . . . . . . . . . . . . . . . . . . . .   8
-     4.7.  Compliance  . . . . . . . . . . . . . . . . . . . . . . .   8
-   5.  Condition Expressions . . . . . . . . . . . . . . . . . . . .   9
-   6.  Conformance Levels  . . . . . . . . . . . . . . . . . . . . .   9
-   7.  Related Work and Mapping to Prior Art . . . . . . . . . . . .  10
-   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  13
-   9.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  14
-   10. References  . . . . . . . . . . . . . . . . . . . . . . . . .  14
-     10.1.  Normative References . . . . . . . . . . . . . . . . . .  14
-     10.2.  Informative References . . . . . . . . . . . . . . . . .  15
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  16
+     4.6.  Track Record  . . . . . . . . . . . . . . . . . . . . . .   9
+     4.7.  Signatures  . . . . . . . . . . . . . . . . . . . . . . .   9
+     4.8.  Delegation Rules  . . . . . . . . . . . . . . . . . . . .  10
+     4.9.  Compliance  . . . . . . . . . . . . . . . . . . . . . . .  10
+   5.  Condition Expressions . . . . . . . . . . . . . . . . . . . .  10
+   6.  Conformance Levels  . . . . . . . . . . . . . . . . . . . . .  11
+   7.  Related Work and Mapping to Prior Art . . . . . . . . . . . .  11
+   8.  Security Considerations . . . . . . . . . . . . . . . . . . .  15
+   9.  IANA Considerations . . . . . . . . . . . . . . . . . . . . .  16
+   10. References  . . . . . . . . . . . . . . . . . . . . . . . . .  16
+     10.1.  Normative References . . . . . . . . . . . . . . . . . .  16
+     10.2.  Informative References . . . . . . . . . . . . . . . . .  17
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  18
 
 1.  Introduction
 
@@ -102,10 +106,6 @@ Table of Contents
    runtime can be executed on another; this is the problem the Agent
    Definition and Exchange Format (ADEF) [SC-006] addresses.  (ADEF was
    called the Autonomous Agent Interchange Format, AAIF, up to version
-   3.4.)  The second is how to discover an agent within a registry or
-   marketplace; this is the problem the Agent Registry (AREG) addresses.
-   Neither problem encompasses a third, equally common need: describing,
-   comparing, and reasoning about what an agent, the platform running
 
 
 
@@ -114,6 +114,10 @@ van Bussel                Expires 17 June 2027                  [Page 2]
 Internet-Draft                    ACPM                     December 2026
 
 
+   3.4.)  The second is how to discover an agent within a registry or
+   marketplace; this is the problem the Agent Registry (AREG) addresses.
+   Neither problem encompasses a third, equally common need: describing,
+   comparing, and reasoning about what an agent, the platform running
    it, the tools it calls, or the underlying model actually offers.
 
    Today this information is scattered across marketing pages, ad hoc
@@ -157,11 +161,7 @@ Internet-Draft                    ACPM                     December 2026
 
    ACPM is out of scope for: the execution loop of the profiled subject;
    registry listing and discovery mechanics; and cryptographic
-   enforcement or verification of any claim a profile makes.  ACPM
-   specifies the shape of a trust or signature claim; verifying that
-   claim is the responsibility of the system consuming the profile.
-
-
+   enforcement of any claim a profile makes.  ACPM specifies the shape
 
 
 
@@ -169,6 +169,10 @@ van Bussel                Expires 17 June 2027                  [Page 3]
 
 Internet-Draft                    ACPM                     December 2026
 
+
+   of a trust claim and the format of a signature; deciding which keys
+   to trust, and verifying a claim, is the responsibility of the system
+   consuming the profile.
 
 2.  Terminology
 
@@ -212,10 +216,6 @@ Internet-Draft                    ACPM                     December 2026
        not import or extend their schemas, so each specification can
        evolve independently.
 
-   4.  *Comparable by construction.* Every offer-side concept —
-       capability support, trust level, cost, service level — uses a
-       closed, ordered, or structured vocabulary rather than free text,
-       so two profiles can be diffed or ranked mechanically.
 
 
 
@@ -226,14 +226,19 @@ van Bussel                Expires 17 June 2027                  [Page 4]
 Internet-Draft                    ACPM                     December 2026
 
 
+   4.  *Comparable by construction.* Every offer-side concept —
+       capability support, trust level, cost, service level — uses a
+       closed, ordered, or structured vocabulary rather than free text,
+       so two profiles can be diffed or ranked mechanically.
+
    5.  *Strict by default, extensible at the edges.* Every object
        disallows additional properties, with a reserved extension-key
        namespace at the document root for forward compatibility and
        vendor metadata.
 
    6.  *Honest about enforceability.* Fields describing trust,
-       attestation, and signature are explicitly documented as advisory
-       unless a Consumer independently verifies them.  This
+       attestation, signatures, and track record are explicitly
+       documented as claims until a Consumer checks them.  This
        specification does not imply a cryptographic guarantee it does
        not provide.
 
@@ -272,11 +277,6 @@ Internet-Draft                    ACPM                     December 2026
 
 
 
-
-
-
-
-
 van Bussel                Expires 17 June 2027                  [Page 5]
 
 Internet-Draft                    ACPM                     December 2026
@@ -284,11 +284,12 @@ Internet-Draft                    ACPM                     December 2026
 
 CapabilityProfile (root)
   sc_standard       "SC-014"  (required)
-  sc_version        string (semver, default "1.0.0")
+  sc_version        string (semver, default "1.1.0")
   profile_id        string (UUID)
   subject           (required)
     subject_type    agent | platform | tool | model
     name / vendor / version / homepage
+    identifiers[]   type / value / scheme
     sc_refs[]       cross-references to other Schema Commons documents
   capabilities[]    id / support / version_constraint / notes
   tools[]           protocol / max_concurrent_calls / auth_methods[]
@@ -302,14 +303,18 @@ CapabilityProfile (root)
     pricing_model    free | usage_based | subscription | tiered | custom
     currency / unit_cost / free_tier
   sla
+    basis            committed | observed
     uptime_pct / p50_latency_ms / p99_latency_ms
     support_tier / incident_response
   delegation_rules[]
     direction / target / condition / action
+  track_record[]
+    contract_id / period / runs_total / verdicts
+    issuer / summary_url / summary_digest
   compliance
     data_residency[] / certifications[] / pii_handling
   provenance
-    authored_by / created_at / updated_at / license / signature
+    authored_by / created_at / updated_at / license / signatures[]
 
 4.1.  Subject Identity
 
@@ -322,14 +327,9 @@ CapabilityProfile (root)
    entry identifier).  These references are advisory pointers; ACPM does
    not require the referenced document to exist or be reachable.
 
-4.2.  Capabilities
-
-   Each entry in the capabilities array declares a dot-namespaced
-   capability identifier and a support level.  The identifier SHOULD
-   reuse the vocabulary already established by the Agent Definition and
-   Exchange Format's required-capability field (for example, "tool.mcp",
-   "memory.vector", "orchestration.parallel") where the underlying
-   concept overlaps, and MAY extend it with new namespaces such as
+   The optional subject.identifiers array ties the profile to the
+   subject's identifiers in other systems.  Each entry has a type and a
+   value.  The type is one of "a2a_agent_card" (the URL of an A2A Agent
 
 
 
@@ -338,6 +338,18 @@ van Bussel                Expires 17 June 2027                  [Page 6]
 Internet-Draft                    ACPM                     December 2026
 
 
+   Card [A2A]), "mcp_server_card" (the URL of an MCP Server Card
+   [MCP-SERVER-CARD]), "wimse", "spiffe", "did", or "custom"; with
+   "custom", the scheme field names the kind of identifier.
+
+4.2.  Capabilities
+
+   Each entry in the capabilities array declares a dot-namespaced
+   capability identifier and a support level.  The identifier SHOULD
+   reuse the vocabulary already established by the Agent Definition and
+   Exchange Format's required-capability field (for example, "tool.mcp",
+   "memory.vector", "orchestration.parallel") where the underlying
+   concept overlaps, and MAY extend it with new namespaces such as
    "vision.*", "audio.*", "reasoning.*", "auth.*", or "state.*" for
    concepts ADEF does not enumerate.
 
@@ -367,6 +379,21 @@ Internet-Draft                    ACPM                     December 2026
    vocabularies as the Agent Definition and Exchange Format's memory
    configuration.
 
+
+
+
+
+
+
+
+
+
+
+van Bussel                Expires 17 June 2027                  [Page 7]
+
+Internet-Draft                    ACPM                     December 2026
+
+
 4.4.  Trust and Attestation
 
    The trust.level field is an ordered, five-tier claim: "untrusted" (no
@@ -383,16 +410,6 @@ Internet-Draft                    ACPM                     December 2026
    SHOULD check trust.attestation.evidence_url and SHOULD verify that
    trust.attestation.expires_at, if present, has not passed before
    relying on an "attested" or "enterprise" claim.  See Section 8.
-
-
-
-
-
-
-van Bussel                Expires 17 June 2027                  [Page 7]
-
-Internet-Draft                    ACPM                     December 2026
-
 
    The trust.sandbox object describes the isolation boundary the subject
    executes within (none, process, container, or virtual machine) and
@@ -415,10 +432,81 @@ Internet-Draft                    ACPM                     December 2026
    milliseconds, a support tier (community, standard, premium, or
    enterprise), and an incident-response commitment for Severity 1
    incidents.  These figures MAY represent either contractual
-   commitments or observed historical performance; this version of ACPM
-   does not yet distinguish the two, which is a known limitation.
+   commitments or observed historical performance.  The sla.basis field
+   says which: "committed" or "observed".  A Consumer SHOULD NOT assume
+   a commitment when basis is absent.
 
-4.6.  Delegation Rules
+
+
+
+
+
+
+
+
+
+van Bussel                Expires 17 June 2027                  [Page 8]
+
+Internet-Draft                    ACPM                     December 2026
+
+
+4.6.  Track Record
+
+   The optional track_record array states what an agent has done.  Each
+   entry covers one outcome contract and one period, and has:
+   contract_id; period, with start (inclusive) and end (exclusive);
+   runs_total, the number of runs in the period to which the contract
+   applied; and verdicts, with the counts verified, not_achieved, and
+   unable_to_confirm.  The optional fields are expected_outcome,
+   agent_version, issuer (with a type of operator, verifier, or
+   third_party, and an id), summary_url, and summary_digest.
+
+   The figures are copied from an outcome summary as defined by ADEF
+   [SC-006], which counts outcome verification records and carries a
+   digest of them.  An entry SHOULD cite its summary with summary_url
+   and summary_digest; the digest is the SHA-256 over the canonical JSON
+   [RFC8785] of the summary without its signature fields.  The values of
+   contract_id, period, runs_total, and verdicts MUST equal those of the
+   cited summary, as MUST agent_version, expected_outcome, and issuer if
+   present; agent_version MUST be present if the summary has it.  The
+   three counts add up to no more than runs_total, and the difference is
+   the number of runs that nobody checked.  A profile MUST NOT merge
+   periods into figures that no single summary states.
+
+   An entry that cites no summary is an unsupported claim.  See
+   Section 8 for what a cited summary does and does not show.
+
+4.7.  Signatures
+
+   The optional provenance.signatures array carries signatures over the
+   profile.  Each entry is a JSON Web Signature [RFC7515] in compact
+   serialization with a detached payload: the protected header, two
+   periods, and the signature.  The payload is the canonical JSON
+   [RFC8785] of the profile without provenance.signature and
+   provenance.signatures, and without provenance if nothing else is in
+   it.  The protected header MUST contain alg and kid.  Implementations
+   that sign or verify MUST support the alg value EdDSA with Ed25519
+   [RFC8037].  This is the signature format of ADEF [SC-006], so that
+   one implementation serves both.
+
+   A Consumer verifies a signature with a key it already trusts for the
+   publisher, and MUST NOT take that key from the profile.  Several
+   parties can sign one profile.  The single provenance.signature string
+   of version 1.0 names neither a key nor an algorithm and is
+   deprecated.
+
+
+
+
+
+
+
+van Bussel                Expires 17 June 2027                  [Page 9]
+
+Internet-Draft                    ACPM                     December 2026
+
+
+4.8.  Delegation Rules
 
    The delegation_rules array governs whether the subject may hand work
    to ("outbound") or accept work from ("inbound") another profiled
@@ -435,20 +523,16 @@ Internet-Draft                    ACPM                     December 2026
    "require_approval" as equivalent to "allow" is a conformance
    violation.
 
-4.7.  Compliance
+4.9.  Compliance
 
-   The compliance object declares data residency regions (EU, US, UK,
-   APAC, or custom), a free-form list of held certifications, and a PII-
-   handling mode (none, redact, encrypt, or forbidden).
-
-
-
-
-
-van Bussel                Expires 17 June 2027                  [Page 8]
-
-Internet-Draft                    ACPM                     December 2026
-
+   The compliance object declares data residency regions (global, EU,
+   US, UK, APAC, or custom), a free-form list of held certifications,
+   and a PII-handling mode (none, detect, anonymize, redact, encrypt,
+   reject, or forbidden).  The values global, detect, anonymize, and
+   reject have the meaning they have in ADEF [SC-006], so that the needs
+   an agent definition declares can be compared with what a profile
+   offers; "forbidden" is the earlier spelling of "reject", and "redact"
+   is a form of "anonymize".
 
 5.  Condition Expressions
 
@@ -471,40 +555,38 @@ Internet-Draft                    ACPM                     December 2026
    conservative default — deny for an outbound rule, reject for an
    inbound rule — rather than silently treating it as satisfied.
 
+
+
+van Bussel                Expires 17 June 2027                 [Page 10]
+
+Internet-Draft                    ACPM                     December 2026
+
+
 6.  Conformance Levels
 
    ACPM defines five cumulative conformance levels.  As with the Agent
    Definition and Exchange Format, conformance is self-certified; there
    is no central certifying authority.
 
-         +============+=========================================+
-         | Level      | Requirements                            |
-         +============+=========================================+
-         | Basic      | Validates against the profile schema;   |
-         |            | subject present.                        |
-         +------------+-----------------------------------------+
-         | Tooled     | Basic + capabilities array non-empty.   |
-         +------------+-----------------------------------------+
-         | Trusted    | Tooled + trust.level is verified,       |
-         |            | attested, or enterprise.                |
-         +------------+-----------------------------------------+
-         | Priced     | Trusted + cost_profile present.         |
-         +------------+-----------------------------------------+
-         | Enterprise | Priced + sla present + compliance       |
-         |            | present + provenance.signature present. |
-         +------------+-----------------------------------------+
+       +============+=============================================+
+       | Level      | Requirements                                |
+       +============+=============================================+
+       | Basic      | Validates against the profile schema;       |
+       |            | subject present.                            |
+       +------------+---------------------------------------------+
+       | Tooled     | Basic + capabilities array non-empty.       |
+       +------------+---------------------------------------------+
+       | Trusted    | Tooled + trust.level is verified, attested, |
+       |            | or enterprise.                              |
+       +------------+---------------------------------------------+
+       | Priced     | Trusted + cost_profile present.             |
+       +------------+---------------------------------------------+
+       | Enterprise | Priced + sla present + compliance present + |
+       |            | a signature present (provenance.signatures, |
+       |            | or the deprecated provenance.signature).    |
+       +------------+---------------------------------------------+
 
                                  Table 1
-
-
-
-
-
-
-van Bussel                Expires 17 June 2027                  [Page 9]
-
-Internet-Draft                    ACPM                     December 2026
-
 
    A profile claiming a given level satisfies every predicate of all
    lower levels as well.  At the time of writing, ACPM does not yet have
@@ -528,6 +610,14 @@ Internet-Draft                    ACPM                     December 2026
    observes, and audits operations against physical edge hardware (GPIO,
    I2C, UART, sensors) via a security-checked daemon.  Its servers
    register an immutable tool set at startup, each tool carrying a risk
+
+
+
+van Bussel                Expires 17 June 2027                 [Page 11]
+
+Internet-Draft                    ACPM                     December 2026
+
+
    level from zero to three, and a session is capped at a configured
    maximum risk level that it MUST NOT exceed when executing a tool.
    This is the same underlying idea ACPM generalizes — declare what a
@@ -554,14 +644,6 @@ Internet-Draft                    ACPM                     December 2026
    The third is the Agent Bill of Materials (AgBOM) concept referenced
    by the OWASP Agent Observability Standard (AOS) project [OWASP-AOS],
    which proposes inventorying what an agent or system is built from —
-
-
-
-van Bussel                Expires 17 June 2027                 [Page 10]
-
-Internet-Draft                    ACPM                     December 2026
-
-
    models, tools, dependencies — using existing software-supply-chain
    formats such as CycloneDX, SPDX, and SWID.  AgBOM overlaps with
    ACPM's subject, tools, and models inventory fields, but its center of
@@ -581,6 +663,16 @@ Internet-Draft                    ACPM                     December 2026
    onto A2A and MCP cards.  Both cover agents only, and neither has
    support levels, trust attestation, service levels, or delegation
    rules.
+
+
+
+
+
+
+van Bussel                Expires 17 June 2027                 [Page 12]
+
+Internet-Draft                    ACPM                     December 2026
+
 
    As of December 2026, the editors have not found another effort that
    combines capability support level, trust and attestation, cost,
@@ -610,14 +702,6 @@ Internet-Draft                    ACPM                     December 2026
    +-----------------+-------------+-------------------+---------------+
    | MCP Server      |Static       | Identity of an    |Complementary; |
    | Cards           |metadata for | MCP server        |tools and      |
-
-
-
-van Bussel                Expires 17 June 2027                 [Page 11]
-
-Internet-Draft                    ACPM                     December 2026
-
-
    |                 |MCP servers: | described by an   |capabilities   |
    |                 |identity,    | ACPM tool         |are            |
    |                 |endpoints,   | profile.          |deliberately   |
@@ -638,6 +722,14 @@ Internet-Draft                    ACPM                     December 2026
    |                 |             |                   |AgBOM          |
    |                 |             |                   |document.      |
    +-----------------+-------------+-------------------+---------------+
+
+
+
+van Bussel                Expires 17 June 2027                 [Page 13]
+
+Internet-Draft                    ACPM                     December 2026
+
+
    | AgentCard       |JSON document| Capability and    |Agents only;   |
    | (expired)       |with agent   | cost declaration. |no             |
    |                 |identity,    |                   |attestation,   |
@@ -664,16 +756,6 @@ Internet-Draft                    ACPM                     December 2026
       discipline to agent capabilities.
 
    NIST capability maturity models  ACPM's four-level support axis is a
-
-
-
-
-
-van Bussel                Expires 17 June 2027                 [Page 12]
-
-Internet-Draft                    ACPM                     December 2026
-
-
       simplified maturity assessment in the spirit of staged capability
       maturity frameworks, scoped to a single binary-leaning feature
       rather than an organisational process.
@@ -697,6 +779,13 @@ Internet-Draft                    ACPM                     December 2026
       ACPM's tools array is a static, publishable analogue, suitable for
       offline comparison before any connection is made.
 
+
+
+van Bussel                Expires 17 June 2027                 [Page 14]
+
+Internet-Draft                    ACPM                     December 2026
+
+
 8.  Security Considerations
 
    ACPM is a claims format, not a verification protocol.  Every field in
@@ -718,6 +807,28 @@ Internet-Draft                    ACPM                     December 2026
    safety-relevant feature SHOULD independently probe the subject before
    trusting a "native" support claim for that purpose.
 
+   Cost and service-level claims are point-in-time and unverified,
+   whether sla.basis calls them committed or observed.  A Consumer
+   making a procurement or routing decision of consequence SHOULD
+   corroborate such claims against independent monitoring.
+
+   A valid signature shows that the holder of a key published the
+   profile.  It does not show that any claim in the profile is true, and
+   a signature verified with a key taken from the profile, or from a
+   location the profile names, shows nothing.  ACPM does not define
+   which keys to trust.  A Consumer that requires provenance assurance
+   SHOULD treat a profile lacking a signature it can verify under a key
+   it already trusts as equivalent to trust.level "untrusted",
+   regardless of what trust.level the profile itself declares.
+
+   The figures in track_record match an outcome summary, and the summary
+   matches a set of records.  Neither step shows that the set is
+   complete: an operator who leaves out failed runs together with their
+   records produces figures that agree with what remains, and runs_total
+   is the issuer's own statement.  A Consumer SHOULD prefer summaries
+   issued or signed by a party other than the operator, SHOULD consider
+   the share of runs that were not checked, and SHOULD treat an entry
+   that cites no summary as an unsupported claim.
 
 
 
@@ -725,23 +836,11 @@ Internet-Draft                    ACPM                     December 2026
 
 
 
-van Bussel                Expires 17 June 2027                 [Page 13]
+
+van Bussel                Expires 17 June 2027                 [Page 15]
 
 Internet-Draft                    ACPM                     December 2026
 
-
-   Cost and service-level claims are point-in-time and unverified.  ACPM
-   does not currently distinguish a contractually committed figure from
-   an observed historical one.  A Consumer making a procurement or
-   routing decision of consequence SHOULD corroborate such claims
-   against independent monitoring.
-
-   The provenance.signature field is advisory.  ACPM does not mandate a
-   signature scheme, key-distribution mechanism, or verification
-   behaviour.  A Consumer that requires provenance assurance SHOULD
-   treat a profile lacking a signature it can independently verify as
-   equivalent to trust.level "untrusted", regardless of what trust.level
-   the profile itself declares.
 
    A delegation rule naming a Condition language a Consumer does not
    implement MUST be treated as unsatisfiable-unknown, with a
@@ -778,14 +877,6 @@ Internet-Draft                    ACPM                     December 2026
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/info/rfc2119>.
 
-
-
-
-van Bussel                Expires 17 June 2027                 [Page 14]
-
-Internet-Draft                    ACPM                     December 2026
-
-
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/info/rfc8174>.
@@ -794,6 +885,28 @@ Internet-Draft                    ACPM                     December 2026
               Wright, A. and H. Andrews, "JSON Schema: A Media Type for
               Describing JSON Documents", 2022,
               <https://json-schema.org/draft/2020-12>.
+
+   [RFC7515]  Jones, M., Bradley, J., and N. Sakimura, "JSON Web
+              Signature (JWS)", RFC 7515, DOI 10.17487/RFC7515, May
+              2015, <https://www.rfc-editor.org/info/rfc7515>.
+
+
+
+
+van Bussel                Expires 17 June 2027                 [Page 16]
+
+Internet-Draft                    ACPM                     December 2026
+
+
+   [RFC8037]  Liusvaara, I., "CFRG Elliptic Curve Diffie-Hellman (ECDH)
+              and Signatures in JSON Object Signing and Encryption
+              (JOSE)", RFC 8037, DOI 10.17487/RFC8037, January 2017,
+              <https://www.rfc-editor.org/info/rfc8037>.
+
+   [RFC8785]  Rundgren, A., Jordan, B., and S. Erdtman, "JSON
+              Canonicalization Scheme (JCS)", RFC 8785,
+              DOI 10.17487/RFC8785, June 2020,
+              <https://www.rfc-editor.org/info/rfc8785>.
 
 10.2.  Informative References
 
@@ -828,19 +941,25 @@ Internet-Draft                    ACPM                     December 2026
               <https://datatracker.ietf.org/doc/html/draft-aevum-
               agentcard-00>.
 
+
+
+
+
+
+
+
+
+van Bussel                Expires 17 June 2027                 [Page 17]
+
+Internet-Draft                    ACPM                     December 2026
+
+
    [I-D.wolfe-faf-agent]
               Wolfe, J., "FAFA: A Declarative Agent Capability Format",
               Work in Progress, Internet-Draft, draft-wolfe-faf-agent-
               01, 16 August 2026,
               <https://datatracker.ietf.org/doc/html/draft-wolfe-faf-
               agent-01>.
-
-
-
-van Bussel                Expires 17 June 2027                 [Page 15]
-
-Internet-Draft                    ACPM                     December 2026
-
 
    [OWASP-AOS]
               OWASP, "Agent Observability Standard (AOS) — Agent Bill of
@@ -886,11 +1005,4 @@ Author's Address
 
 
 
-
-
-
-
-
-
-
-van Bussel                Expires 17 June 2027                 [Page 16]
+van Bussel                Expires 17 June 2027                 [Page 18]

@@ -11,11 +11,23 @@ A **PATCH** version increment means clarifications, documentation fixes, or non-
 
 ---
 
-## [1.0.1] — Unreleased
+## [1.1.0] — Unreleased
 
-Documentation only. The schema accepts and rejects the same documents as 1.0.0; `sc_version` in a profile does not need to change.
+Backward-compatible: every 1.0 profile is a valid 1.1 profile. All additions are optional.
+
+### Added
+
+- **`track_record[]` (SPECIFICATION §N).** Observed results of an agent: for one outcome contract and one period, the number of runs and how many an independent check verified, found not achieved, or could not confirm. The figures are copied from an outcome summary defined by SC-006 3.5, which the entry cites by URL and digest. `python tools/check_track_record.py` compares a profile with the summaries it cites.
+- **`provenance.signatures[]` (§F).** Signatures in the format of SC-006 3.5: detached JSON Web Signatures over the canonical JSON of the profile, each naming its key and algorithm. Several parties can sign one profile. The SC-006 reference tooling signs and verifies profiles.
+- **`subject.identifiers[]`.** Typed links to the subject's A2A Agent Card, MCP Server Card, WIMSE or SPIFFE identity, or DID.
+- **`sla.basis`.** `committed` or `observed`, closing the gap noted in 1.0.
+- **Compliance values shared with SC-006 (§E).** `pii_handling` gains `detect`, `anonymize` and `reject`; `data_residency[]` gains `global`. An agent's declared needs can now be compared with a profile's offer by a program.
+- `tools/test_track_record.py`, run in CI.
 
 ### Changed
+
+- `provenance.signature` is deprecated in favour of `signatures[]`. It is still accepted, and still counts for the Enterprise level.
+- The Invoice Chaser example is a 1.1 profile with a track record, identifiers and a signature. The public key is in `examples/keys/`.
 
 - SC-006 is now called ADEF, Agent Definition and Exchange Format (formerly AAIF). References and links updated.
 - SPECIFICATION §J: MCP Server Cards are final and deliberately exclude tools and capabilities, so the earlier advice to map ACPM capabilities onto them is withdrawn. MCP capability discovery now refers to `server/discover`; the `initialize` handshake was removed in MCP 2026-07-28.

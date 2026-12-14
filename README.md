@@ -15,7 +15,7 @@ A single, vendor-neutral capability profile that any agent, platform, tool, or m
 ```json
 {
   "sc_standard": "SC-014",
-  "sc_version": "1.0.0",
+  "sc_version": "1.1.0",
   "profile_id": "...",
   "subject": { "subject_type": "agent", "name": "...", "vendor": "...", "sc_refs": [...] },
   "capabilities": [
@@ -35,6 +35,15 @@ A single, vendor-neutral capability profile that any agent, platform, tool, or m
 ```
 
 Capability ids use the same dot-namespaced vocabulary as [SC-006 ADEF](https://github.com/Observalytics-SL/adef)'s `required_capabilities[]` (`tool.mcp`, `memory.vector`, `orchestration.parallel`, ...), so an ADEF agent's requirements and an ACPM profile's offerings can be matched directly. ACPM profiles are referenced from SC-013 AREG registry entries and SC-006 ADEF agents via `sc_refs[]`.
+
+## New in 1.1
+
+- **Track record.** A profile can state what an agent has actually achieved: runs in a period, and how many an independent check verified, found not achieved, or could not confirm. The figures come from an SC-006 outcome summary that the profile cites by digest, so they can be checked ([§N](SPECIFICATION.md)).
+- **Signatures you can check.** `provenance.signatures[]` uses the same format as SC-006, with a key id, and the SC-006 tooling signs and verifies profiles ([§F](SPECIFICATION.md)).
+- **Identity links.** `subject.identifiers[]` ties a profile to an A2A Agent Card, an MCP Server Card, or a workload identity.
+- **Comparable needs and offers.** The compliance values match SC-006, and `sla.basis` says whether a figure is a promise or a measurement.
+
+Every 1.0 profile is still valid.
 
 ## Status & honest expectations
 
@@ -70,9 +79,9 @@ ACPM does not replace SC-006 (ADEF) or SC-013 AREG; it sits alongside them as th
 | [CITATION.cff](CITATION.cff) | Citation metadata (GitHub "Cite this repository" + Zenodo DOI) |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 | [ADOPTERS.md](ADOPTERS.md) | Self-service adopter registry |
-| [schema/profile.schema.json](schema/profile.schema.json) | JSON Schema (draft 2020-12) — capability profile document (sc_version 1.0.0) |
+| [schema/profile.schema.json](schema/profile.schema.json) | JSON Schema (draft 2020-12) — capability profile document (sc_version 1.1.0) |
 | [context.jsonld](context.jsonld) | JSON-LD context mapping all ACPM terms to URIs (schema.org, Dublin Core, ACPM vocab) |
-| [examples/invoice-chaser-profile.json](examples/invoice-chaser-profile.json) | Agent profile: the SC-006 "Invoice Chaser" agent, trust `verified`, usage-based cost |
+| [examples/invoice-chaser-profile.json](examples/invoice-chaser-profile.json) | Agent profile: the SC-006 "Invoice Chaser" agent, trust `verified`, usage-based cost, with a track record and a signature (public key in [examples/keys/](examples/keys/)) |
 | [examples/langgraph-platform-profile.json](examples/langgraph-platform-profile.json) | Platform profile: a LangGraph-style runtime, broad capabilities, trust `attested` |
 | [examples/gpt4o-model-profile.json](examples/gpt4o-model-profile.json) | Model profile: GPT-4o, text+image+tool_use, usage-based per-1k-token cost |
 | [draft-schemacommons-acpm-01.xml](draft-schemacommons-acpm-01.xml) | IETF Internet-Draft (xml2rfc v3) |
@@ -81,6 +90,8 @@ ACPM does not replace SC-006 (ADEF) or SC-013 AREG; it sits alongside them as th
 
 ```bash
 python tools/validate.py
+python tools/test_track_record.py
+python tools/check_track_record.py examples/invoice-chaser-profile.json tests/track-record/outcome-summary.json
 ```
 
 ## Quick start: comparing two profiles
@@ -116,7 +127,7 @@ print("platform meets minimum trust:", ok)
 | **Tooled** | Basic + `capabilities[]` non-empty |
 | **Trusted** | Tooled + `trust.level` ∈ {verified, attested, enterprise} |
 | **Priced** | Trusted + `cost_profile` present |
-| **Enterprise** | Priced + `sla` + `compliance` + `provenance.signature` present |
+| **Enterprise** | Priced + `sla` + `compliance` + a signature (`provenance.signatures[]`) present |
 
 See [SPECIFICATION.md §I](SPECIFICATION.md) for the full normative definitions.
 

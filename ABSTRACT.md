@@ -32,6 +32,7 @@ ACPM defines a capability profile document as a JSON Schema (draft 2020-12) obje
 5. **Cost and SLA** — a pricing model, currency, per-unit cost, and free-tier allowance; and an SLA block covering uptime, p50/p99 latency, support tier, and incident-response commitment.
 6. **Delegation rules** — structured inbound/outbound rules naming an optional target (by profile id, capability id, or minimum trust level), an optional structured Condition (reusing SC-006 ADEF's Condition type verbatim), and an action (allow / deny / require_approval).
 7. **Compliance and provenance** — data residency regions, free-form certifications, PII-handling mode, and authorship/licensing/signature metadata.
+8. **Track record** (1.1) — observed outcomes per contract and period, copied from an SC-006 outcome summary and cited by digest.
 
 The minimum conformant document requires only `sc_standard: "SC-014"` and `subject` (with `subject_type` and `name`).
 
@@ -51,7 +52,7 @@ The schema is implemented as JSON Schema 2020-12. All three included examples (a
 
 ### Status and next steps
 
-ACPM 1.0.1 is a **Proposed** standard: the schema and examples are complete and validate, but there are no implementations, no adopters, and no self-certification tooling yet. Priority gaps before a stable release: (1) a reference validator/CLI comparable to ADEF's `adef` package; (2) the conformance self-certification report schema and `/.well-known` publication convention (currently only specified in prose, see CONFORMANCE.md); (3) at least one independent adopter publishing a real profile. Community contributions are invited.
+ACPM 1.1.0 is a **Proposed** standard: the schema and examples are complete and validate, but there are no implementations, no adopters, and no self-certification tooling yet. Priority gaps before a stable release: (1) a reference validator/CLI comparable to ADEF's `adef` package; (2) the conformance self-certification report schema and `/.well-known` publication convention (currently only specified in prose, see CONFORMANCE.md); (3) at least one independent adopter publishing a real profile. Community contributions are invited.
 
 ---
 

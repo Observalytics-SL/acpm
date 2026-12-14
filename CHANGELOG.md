@@ -11,6 +11,23 @@ A **PATCH** version increment means clarifications, documentation fixes, or non-
 
 ---
 
+## [1.0.1] — Unreleased
+
+Documentation only. The schema accepts and rejects the same documents as 1.0.0; `sc_version` in a profile does not need to change.
+
+### Changed
+
+- SC-006 is now called ADEF, Agent Definition and Exchange Format (formerly AAIF). References and links updated.
+- SPECIFICATION §J: MCP Server Cards are final and deliberately exclude tools and capabilities, so the earlier advice to map ACPM capabilities onto them is withdrawn. MCP capability discovery now refers to `server/discover`; the `initialize` handshake was removed in MCP 2026-07-28.
+- SPECIFICATION §J: added draft-wolfe-faf-agent, and updated the status of HACP and draft-aevum-agentcard, both expired.
+
+### Fixed
+
+- Example identifiers that were not valid UUIDs.
+- Links to A2A, SC-006 and SC-013, and the validation command in CONFORMANCE.
+
+---
+
 ## [1.0.0] — 2026-06-16
 
 Initial public draft.

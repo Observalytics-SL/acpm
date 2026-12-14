@@ -22,7 +22,7 @@ examples/                 # at least two valid profile instances
 context.jsonld            # JSON-LD context
 SPECIFICATION.md          # full normative specification
 CONFORMANCE.md            # conformance levels (Basic → Tooled → Trusted → Priced → Enterprise)
-draft-schemacommons-acpm-00.xml   # IETF Internet-Draft source
+draft-schemacommons-acpm-01.xml   # IETF Internet-Draft source
 tools/validate.py         # validation helper
 ```
 
@@ -47,7 +47,7 @@ Capability identifiers use dot-namespaced strings: `<category>.<subcategory>`. E
 
 ## IETF Internet-Draft
 
-The IETF draft (`draft-schemacommons-acpm-00.xml`) is maintained by the Schema Commons Steering Council. If your schema change is significant enough to warrant an IETF revision, note it in your PR and it will be queued for the next draft revision. You do not need to edit the XML directly.
+The IETF draft (`draft-schemacommons-acpm-01.xml`) is maintained by the Schema Commons Steering Council. If your schema change is significant enough to warrant an IETF revision, note it in your PR and it will be queued for the next draft revision. You do not need to edit the XML directly.
 
 ## Commit & PR style
 

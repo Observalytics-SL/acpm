@@ -47,6 +47,6 @@ If you have built a tool that reads or writes ACPM documents (validator, capabil
 
 | Tool / Library | Language | ACPM version | Description | Link |
 |----------------|----------|-------------|-------------|------|
-| `schema-commons/validate.py` | Python | 1.0.0 | Reference schema validator (shared across all Schema Commons standards) | [tools/validate.py](../tools/validate.py) |
+| `validate.py` | Python | 1.0.1 | Reference schema validator | [tools/validate.py](tools/validate.py) |
 | *(your tool here)* | | | | |
 

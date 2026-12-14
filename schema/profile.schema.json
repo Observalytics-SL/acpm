@@ -4,7 +4,7 @@
   "title": "ACPM Capability Profile",
   "description": "Agent Capability and Profile Model v1 (SC-014) — a portable, vendor-neutral 'spec sheet' describing what an AI agent, platform, tool, or model actually offers: capability support level, trust/attestation, cost, SLA, and delegation rules. Lets registries, marketplaces, and orchestrators compare and match agents/platforms/tools/models without bespoke per-vendor parsing.",
   "x-sc-standard": "SC-014",
-  "x-sc-version": "1.0.0",
+  "x-sc-version": "1.0.1",
   "type": "object",
   "required": ["sc_standard", "subject"],
   "additionalProperties": false,
@@ -16,7 +16,7 @@
   "$defs": {
     "condition": {
       "title": "Condition",
-      "description": "A routing, gating, or filter condition. Two forms are accepted. The STRUCTURED object form is deterministic and portable — every conforming consumer evaluates it identically — and is the RECOMMENDED form. The bare STRING form is a natural-language hint only: it is non-deterministic, each consumer interprets it independently, and it MUST NOT be relied on for portable evaluation. Copied verbatim (semantics unchanged) from SC-006 AAIF SPECIFICATION §V.",
+      "description": "A routing, gating, or filter condition. Two forms are accepted. The STRUCTURED object form is deterministic and portable — every conforming consumer evaluates it identically — and is the RECOMMENDED form. The bare STRING form is a natural-language hint only: it is non-deterministic, each consumer interprets it independently, and it MUST NOT be relied on for portable evaluation. Copied verbatim (semantics unchanged) from SC-006 ADEF SPECIFICATION §V.",
       "oneOf": [
         {
           "type": "string",
@@ -103,7 +103,7 @@
         },
         "sc_refs": {
           "type": "array",
-          "description": "Cross-references to other Schema Commons documents this profile describes or relates to (e.g. an SC-006 AAIF agent_id or an SC-013 AREG registry entry id).",
+          "description": "Cross-references to other Schema Commons documents this profile describes or relates to (e.g. an SC-006 ADEF agent_id or an SC-013 AREG registry entry id).",
           "items": {
             "type": "object",
             "required": ["standard", "id"],
@@ -115,7 +115,7 @@
               },
               "id": {
                 "type": "string",
-                "description": "Identifier within that standard's document (e.g. an AAIF agent_id UUID, or an AREG registry entry id)."
+                "description": "Identifier within that standard's document (e.g. an ADEF agent_id UUID, or an AREG registry entry id)."
               }
             }
           }
@@ -125,7 +125,7 @@
 
     "capabilities": {
       "type": "array",
-      "description": "What the subject actually supports, and to what degree. Capability ids SHOULD use the same dot-namespaced vocabulary as SC-006 AAIF's required_capabilities[] (e.g. 'tool.mcp', 'memory.vector', 'orchestration.parallel') so AAIF agents and AREG registry entries can match against ACPM profiles without translation.",
+      "description": "What the subject actually supports, and to what degree. Capability ids SHOULD use the same dot-namespaced vocabulary as SC-006 ADEF's required_capabilities[] (e.g. 'tool.mcp', 'memory.vector', 'orchestration.parallel') so ADEF agents and AREG registry entries can match against ACPM profiles without translation.",
       "items": {
         "type": "object",
         "required": ["id", "support"],
@@ -164,7 +164,7 @@
           "protocol": {
             "type": "string",
             "enum": ["function", "mcp", "http", "openapi"],
-            "description": "Tool invocation protocol, aligned with SC-006 AAIF tools[].protocol."
+            "description": "Tool invocation protocol, aligned with SC-006 ADEF tools[].protocol."
           },
           "max_concurrent_calls": {
             "type": "integer",
@@ -194,7 +194,7 @@
         "properties": {
           "provider": {
             "type": "string",
-            "description": "LLM provider identifier (free-form string; see SC-006 AAIF model.provider for a recommended vocabulary, e.g. 'openai', 'anthropic', 'google')."
+            "description": "LLM provider identifier (free-form string; see SC-006 ADEF model.provider for a recommended vocabulary, e.g. 'openai', 'anthropic', 'google')."
           },
           "model_id": {
             "type": "string",
@@ -234,11 +234,11 @@
           "backend": {
             "type": "string",
             "enum": ["in_memory", "redis", "postgres", "sqlite", "pinecone", "weaviate", "qdrant", "chroma", "custom"],
-            "description": "Storage backend, aligned with SC-006 AAIF memory[].backend."
+            "description": "Storage backend, aligned with SC-006 ADEF memory[].backend."
           },
           "scopes": {
             "type": "array",
-            "description": "Memory scopes available on this backend, aligned with SC-006 AAIF memory[].scope.",
+            "description": "Memory scopes available on this backend, aligned with SC-006 ADEF memory[].scope.",
             "items": {
               "type": "string",
               "enum": ["user", "session", "task", "long_term"]
@@ -438,7 +438,7 @@
           },
           "condition": {
             "$ref": "#/$defs/condition",
-            "description": "Additional structured (or string-hint) condition gating this rule. Same Condition semantics as SC-006 AAIF SPECIFICATION §V."
+            "description": "Additional structured (or string-hint) condition gating this rule. Same Condition semantics as SC-006 ADEF SPECIFICATION §V."
           },
           "action": {
             "type": "string",

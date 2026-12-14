@@ -1,8 +1,8 @@
 # SC-014 · ACPM — Agent Capability and Profile Model
 
-[![Schema Commons Standard](assets/schema-commons-badge.svg)](https://github.com/Observalytics-SL) ![Status Proposed](https://img.shields.io/badge/status-proposed-orange) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20845320.svg)](https://doi.org/10.5281/zenodo.20845320) [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff) [![IETF I-D](https://img.shields.io/badge/IETF%20I--D-draft--schemacommons--acpm--00-9cf)](https://datatracker.ietf.org/doc/draft-schemacommons-acpm/) [![CI](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml/badge.svg)](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml)
+[![Schema Commons Standard](assets/schema-commons-badge.svg)](https://github.com/Observalytics-SL) ![Status Proposed](https://img.shields.io/badge/status-proposed-orange) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20845320.svg)](https://doi.org/10.5281/zenodo.20845320) [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff) [![IETF I-D](https://img.shields.io/badge/IETF%20I--D-draft--schemacommons--acpm--01-9cf)](https://datatracker.ietf.org/doc/draft-schemacommons-acpm/) [![CI](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml/badge.svg)](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml)
 
-> **A structured capability profile for AI agents, platforms, tools, and models.** [SC-006 AAIF](https://github.com/Observalytics-SL/aaif) defines how to *run* a portable agent. [SC-013 AREG](https://github.com/Observalytics-SL/areg) defines how to *discover* one in a registry. ACPM defines what it *offers* — a machine-readable document declaring capabilities, trust posture, cost structure, SLA, and delegation rules in a form registries and orchestrators can compare directly.
+> **A structured capability profile for AI agents, platforms, tools, and models.** [SC-006 ADEF](https://github.com/Observalytics-SL/adef) (formerly AAIF) defines how to *run* a portable agent. [SC-013 AREG](https://github.com/Observalytics-SL/areg) defines how to *discover* one in a registry. ACPM defines what it *offers* — a machine-readable document declaring capabilities, trust posture, cost structure, SLA, and delegation rules in a form registries and orchestrators can compare directly.
 
 ## The problem
 
@@ -34,13 +34,13 @@ A single, vendor-neutral capability profile that any agent, platform, tool, or m
 }
 ```
 
-Capability ids use the same dot-namespaced vocabulary as [SC-006 AAIF](https://github.com/Observalytics-SL/aaif)'s `required_capabilities[]` (`tool.mcp`, `memory.vector`, `orchestration.parallel`, ...), so an AAIF agent's requirements and an ACPM profile's offerings can be matched directly. ACPM profiles are referenced from SC-013 AREG registry entries and SC-006 AAIF agents via `sc_refs[]`.
+Capability ids use the same dot-namespaced vocabulary as [SC-006 ADEF](https://github.com/Observalytics-SL/adef)'s `required_capabilities[]` (`tool.mcp`, `memory.vector`, `orchestration.parallel`, ...), so an ADEF agent's requirements and an ACPM profile's offerings can be matched directly. ACPM profiles are referenced from SC-013 AREG registry entries and SC-006 ADEF agents via `sc_refs[]`.
 
 ## Status & honest expectations
 
 ACPM is a **brand-new, proposed standard with zero implementations and zero adopters**. It has not been used in production anywhere. The schema and examples validate cleanly today, but nothing yet generates, consumes, or enforces an ACPM profile in a real system. If you adopt it early, you are shaping the spec, not following an established one — say so, and we'll credit you as a founding adopter in [ADOPTERS.md](ADOPTERS.md).
 
-ACPM does not replace SC-006 (AAIF) or SC-013 AREG; it sits alongside them as the capability/trust/cost layer that both can reference.
+ACPM does not replace SC-006 (ADEF) or SC-013 AREG; it sits alongside them as the capability/trust/cost layer that both can reference.
 
 ## Citation, conformance, and extensibility
 
@@ -54,7 +54,7 @@ ACPM does not replace SC-006 (AAIF) or SC-013 AREG; it sits alongside them as th
 | Role | Benefit |
 |------|---------|
 | **Registries & marketplaces** (e.g. SC-013 AREG) | List agents/platforms/tools/models with comparable, structured capability and cost data instead of free-text claims |
-| **Orchestrators** | Match an AAIF agent's `required_capabilities[]` against ACPM profiles before dispatch; gate by `trust.level` |
+| **Orchestrators** | Match an ADEF agent's `required_capabilities[]` against ACPM profiles before dispatch; gate by `trust.level` |
 | **Procurement / FinOps** | Compare `cost_profile` and `sla` across vendors on a like-for-like basis |
 | **Security & compliance teams** | Check `trust.attestation`, `compliance.data_residency`, and `compliance.pii_handling` before approving a subject for use |
 | **Platform builders** | Publish one profile instead of restating capabilities in docs, sales decks, and support tickets |
@@ -75,7 +75,7 @@ ACPM does not replace SC-006 (AAIF) or SC-013 AREG; it sits alongside them as th
 | [examples/invoice-chaser-profile.json](examples/invoice-chaser-profile.json) | Agent profile: the SC-006 "Invoice Chaser" agent, trust `verified`, usage-based cost |
 | [examples/langgraph-platform-profile.json](examples/langgraph-platform-profile.json) | Platform profile: a LangGraph-style runtime, broad capabilities, trust `attested` |
 | [examples/gpt4o-model-profile.json](examples/gpt4o-model-profile.json) | Model profile: GPT-4o, text+image+tool_use, usage-based per-1k-token cost |
-| [draft-schemacommons-acpm-00.xml](draft-schemacommons-acpm-00.xml) | IETF Internet-Draft (xml2rfc v3) |
+| [draft-schemacommons-acpm-01.xml](draft-schemacommons-acpm-01.xml) | IETF Internet-Draft (xml2rfc v3) |
 
 ## Validate
 
@@ -124,7 +124,7 @@ See [SPECIFICATION.md §I](SPECIFICATION.md) for the full normative definitions.
 
 | Standard | What it adds |
 |----------|-------------|
-| [AAIF — SC-006](https://github.com/Observalytics-SL/aaif) | Agent definition: how to *describe and run* a portable agent |
+| [ADEF — SC-006](https://github.com/Observalytics-SL/adef) | Agent definition: how to *describe and run* a portable agent |
 | [AREG — SC-013](https://github.com/Observalytics-SL/areg) | Agent registry: how to *publish and discover* agents |
 
 *Licensed CC BY 4.0 — part of [Schema Commons](https://github.com/Observalytics-SL).*

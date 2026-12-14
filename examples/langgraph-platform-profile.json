@@ -2,7 +2,7 @@
   "x-sc-schema": "profile.schema.json",
   "sc_standard": "SC-014",
   "sc_version": "1.0.0",
-  "profile_id": "b2c3d4e5-0002-4000-8000-profile000002",
+  "profile_id": "b2c3d4e5-0002-4000-8000-000000000002",
   "subject": {
     "subject_type": "platform",
     "name": "GraphRunner",

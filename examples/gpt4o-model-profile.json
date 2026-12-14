@@ -2,7 +2,7 @@
   "x-sc-schema": "profile.schema.json",
   "sc_standard": "SC-014",
   "sc_version": "1.0.0",
-  "profile_id": "b2c3d4e5-0003-4000-8000-profile000003",
+  "profile_id": "b2c3d4e5-0003-4000-8000-000000000003",
   "subject": {
     "subject_type": "model",
     "name": "GPT-4o",

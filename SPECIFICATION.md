@@ -16,7 +16,7 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
 | **Producer** | Software or a person that publishes an ACPM profile. |
 | **Consumer** | Software that reads an ACPM profile to make a matching, trust, cost, or SLA decision. |
 | **Conformance level** | One of the cumulative levels in §I that a profile satisfies. |
-| **Condition** | The structured-or-string gating type reused verbatim from SC-006 AAIF, used in `delegation_rules[].condition` (§H). |
+| **Condition** | The structured-or-string gating type reused verbatim from SC-006 ADEF, used in `delegation_rules[].condition` (§H). |
 
 This document is normative. Examples and tables marked *informative* are not.
 
@@ -24,7 +24,7 @@ This document is normative. Examples and tables marked *informative* are not.
 
 ## A. Purpose & scope
 
-ACPM defines a portable **capability profile**: a standalone description of what an AI agent, the platform that runs it, a tool it calls, or the underlying LLM actually offers — independent of how that subject is run (SC-006 AAIF) or discovered (SC-013 AREG). ACPM standardizes the *declaration* of capability fidelity, trust/attestation, cost, SLA, and delegation rules so that registries, marketplaces, and orchestrators can compare and match subjects without bespoke per-vendor parsing.
+ACPM defines a portable **capability profile**: a standalone description of what an AI agent, the platform that runs it, a tool it calls, or the underlying LLM actually offers — independent of how that subject is run (SC-006 ADEF) or discovered (SC-013 AREG). ACPM standardizes the *declaration* of capability fidelity, trust/attestation, cost, SLA, and delegation rules so that registries, marketplaces, and orchestrators can compare and match subjects without bespoke per-vendor parsing.
 
 **In scope:** subject identity; capability support levels; tool/model/memory inventories; trust and attestation; cost structure; SLA commitments; delegation rules between subjects; compliance posture; provenance.
 
@@ -35,10 +35,10 @@ ACPM defines a portable **capability profile**: a standalone description of what
 ## B. Design principles
 
 1. **Claims, not contracts** — a profile is what the subject *claims* to offer. ACPM does not itself verify claims; verification is the consuming platform's responsibility (§F).
-2. **Vocabulary-compatible with AAIF** — `capabilities[].id` SHOULD use the same dot-namespaced strings as SC-006's `required_capabilities[]`, so an agent's needs and a profile's offerings compare directly without translation.
+2. **Vocabulary-compatible with ADEF** — `capabilities[].id` SHOULD use the same dot-namespaced strings as SC-006's `required_capabilities[]`, so an agent's needs and a profile's offerings compare directly without translation.
 3. **Composable, not coupled** — ACPM cross-references SC-006 and SC-013 documents via `sc_refs[]` but does not import or extend their schemas. Each standard can evolve independently.
 4. **Comparable by construction** — every offer-side concept (capability support, trust level, cost, SLA) uses a closed, ordered, or structured vocabulary rather than free text, so two profiles can be diffed or ranked mechanically.
-5. **Strict by default, extensible at the edges** — `additionalProperties: false` everywhere, with a reserved `x-`/`_comment` escape hatch at the document root (§H-equivalent, copied from AAIF §W).
+5. **Strict by default, extensible at the edges** — `additionalProperties: false` everywhere, with a reserved `x-`/`_comment` escape hatch at the document root (§H-equivalent, copied from ADEF §W).
 6. **Honest about enforceability** — fields like `provenance.signature` and `trust.attestation` are advisory unless a consuming platform independently verifies them. The spec says so explicitly rather than implying cryptographic guarantees it does not provide.
 
 ---
@@ -102,7 +102,7 @@ CapabilityProfile (root)
 
 | Field | Type | Req | Description |
 |-------|------|-----|-------------|
-| `id` | string | ✓ | Dot-namespaced capability identifier, pattern `^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*$`. SHOULD reuse SC-006 AAIF's vocabulary where the concept overlaps (`tool.mcp`, `memory.vector`, `orchestration.parallel`) and MAY extend it with new namespaces (`vision.*`, `audio.*`, `reasoning.*`, `auth.*`, `state.*`). |
+| `id` | string | ✓ | Dot-namespaced capability identifier, pattern `^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*$`. SHOULD reuse SC-006 ADEF's vocabulary where the concept overlaps (`tool.mcp`, `memory.vector`, `orchestration.parallel`) and MAY extend it with new namespaces (`vision.*`, `audio.*`, `reasoning.*`, `auth.*`, `state.*`). |
 | `support` | enum | ✓ | `native` (first-class) / `emulated` (achieved via workaround/composition) / `partial` (supported with material limitations) / `none` (explicitly absent — useful for comparison, not just omission). |
 | `version_constraint` | string | | Semver range over `subject.version` for which this claim holds (e.g. `>=2.0.0`). |
 | `notes` | string | | Free-form clarification, caveats, or doc links. |
@@ -111,7 +111,7 @@ CapabilityProfile (root)
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `protocol` | enum (required) | `function` / `mcp` / `http` / `openapi` — aligned with SC-006 AAIF `tools[].protocol`. |
+| `protocol` | enum (required) | `function` / `mcp` / `http` / `openapi` — aligned with SC-006 ADEF `tools[].protocol`. |
 | `max_concurrent_calls` | integer | Maximum concurrent tool calls the subject can issue or accept for this protocol. |
 | `auth_methods` | array of enum | `bearer` / `api_key` / `oauth2` / `aws_sigv4` / `vault`. |
 
@@ -119,7 +119,7 @@ CapabilityProfile (root)
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `provider` | string (required) | LLM provider identifier (free-form; SC-006 AAIF's `model.provider` vocabulary is RECOMMENDED). |
+| `provider` | string (required) | LLM provider identifier (free-form; SC-006 ADEF's `model.provider` vocabulary is RECOMMENDED). |
 | `model_id` | string (required) | Model identifier in the provider's own notation. |
 | `context_window` | integer | Maximum input context window, in tokens. |
 | `max_output_tokens` | integer | Maximum output tokens per response. |
@@ -129,8 +129,8 @@ CapabilityProfile (root)
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `backend` | enum (required) | `in_memory` / `redis` / `postgres` / `sqlite` / `pinecone` / `weaviate` / `qdrant` / `chroma` / `custom` — aligned with SC-006 AAIF `memory[].backend`. |
-| `scopes` | array of enum | `user` / `session` / `task` / `long_term` — aligned with SC-006 AAIF `memory[].scope`. |
+| `backend` | enum (required) | `in_memory` / `redis` / `postgres` / `sqlite` / `pinecone` / `weaviate` / `qdrant` / `chroma` / `custom` — aligned with SC-006 ADEF `memory[].backend`. |
+| `scopes` | array of enum | `user` / `session` / `task` / `long_term` — aligned with SC-006 ADEF `memory[].scope`. |
 
 ### trust
 
@@ -203,9 +203,9 @@ At least one of `target.profile_id`, `target.capability_id`, or `target.trust_le
 
 ACPM does not replace either standard:
 
-- **SC-006 (AAIF)** defines how an agent is *run*: identity, model routing, orchestration, tools, memory, runtime policy. An AAIF agent declares `agent.required_capabilities[]` — capabilities it *needs*. An ACPM profile declares `capabilities[]` — capabilities a subject *offers*. The two arrays SHOULD share the same dot-namespaced vocabulary so a consumer can compute `needed - offered` directly. ACPM profiles SHOULD reference the AAIF agent they describe via `subject.sc_refs[]` (`{"standard": "SC-006", "id": "<agent_id>"}`).
+- **SC-006 (ADEF)** defines how an agent is *run*: identity, model routing, orchestration, tools, memory, runtime policy. An ADEF agent declares `agent.required_capabilities[]` — capabilities it *needs*. An ACPM profile declares `capabilities[]` — capabilities a subject *offers*. The two arrays SHOULD share the same dot-namespaced vocabulary so a consumer can compute `needed - offered` directly. ACPM profiles SHOULD reference the ADEF agent they describe via `subject.sc_refs[]` (`{"standard": "SC-006", "id": "<agent_id>"}`).
 - **SC-013 (AREG)** defines how an agent is *discovered* in a registry. A registry entry's `required_capabilities` MAY point at an ACPM profile's `capabilities[].id` values, and a registry entry SHOULD link to the ACPM `profile_id` that describes the listed agent/platform, so a consumer can pull comparable capability/trust/cost/SLA data without the registry itself having to carry that data.
-- Neither AAIF nor AREG requires ACPM. A document can validate against AAIF or AREG with no ACPM profile in existence; ACPM is additive context, not a dependency.
+- Neither ADEF nor AREG requires ACPM. A document can validate against ADEF or AREG with no ACPM profile in existence; ACPM is additive context, not a dependency.
 
 ---
 
@@ -245,12 +245,12 @@ ACPM does not replace either standard:
 
 `delegation_rules[]` governs whether the subject may hand work to (`outbound`) or accept work from (`inbound`) another subject. Each rule MAY scope itself to a specific counterparty (`target.profile_id`), a specific capability (`target.capability_id`), a minimum counterparty trust level (`target.trust_level_min`), and/or an additional structured `condition`.
 
-The `condition` field reuses the **Condition** type defined in SC-006 AAIF SPECIFICATION §V, copied verbatim into this schema's `$defs.condition` with semantics unchanged:
+The `condition` field reuses the **Condition** type defined in SC-006 ADEF SPECIFICATION §V, copied verbatim into this schema's `$defs.condition` with semantics unchanged:
 
 - **Structured form (RECOMMENDED):** `{"lang": "jsonpath" | "jmespath" | "cel" | "jsonlogic" | "always" | "never", "expr": ..., "nl": "..."}`. `expr` is REQUIRED for `jsonpath`/`jmespath`/`cel`/`jsonlogic` and omitted for `always`/`never`. Deterministic and portable.
 - **String form:** a bare string is accepted as a non-deterministic natural-language hint. MUST NOT be relied on for portable, reproducible gating.
 
-**Normative rules** (identical to AAIF §V, restated for ACPM):
+**Normative rules** (identical to ADEF §V, restated for ACPM):
 
 - A consumer that supports a declared `lang` MUST evaluate the structured form deterministically and MUST NOT fall back to an LLM interpretation of `nl`.
 - A consumer that does not support a declared `lang` MUST treat the rule as unsatisfiable-unknown and apply a conservative default (deny for `outbound`, reject for `inbound`) rather than silently allowing.
@@ -268,7 +268,7 @@ The `condition` field reuses the **Condition** type defined in SC-006 AAIF SPECI
 | **Priced** | Trusted + `cost_profile` present. |
 | **Enterprise** | Priced + `sla` present + `compliance` present + `provenance.signature` present. |
 
-Levels are cumulative. A profile claiming **Enterprise** satisfies every predicate of **Basic** through **Priced** as well. As with SC-006, conformance is **self-certified**: there is no central certifying authority. See [CONFORMANCE.md](CONFORMANCE.md) for what self-certification tooling exists today (the level predicates above) versus what is planned but not yet shipped (a machine-readable conformance report format, analogous to AAIF's `conformance-report.schema.json`).
+Levels are cumulative. A profile claiming **Enterprise** satisfies every predicate of **Basic** through **Priced** as well. As with SC-006, conformance is **self-certified**: there is no central certifying authority. See [CONFORMANCE.md](CONFORMANCE.md) for what self-certification tooling exists today (the level predicates above) versus what is planned but not yet shipped (a machine-readable conformance report format, analogous to ADEF's `conformance-report.schema.json`).
 
 ---
 
@@ -276,24 +276,25 @@ Levels are cumulative. A profile claiming **Enterprise** satisfies every predica
 
 Before this draft is submitted anywhere, it is worth being explicit about which other efforts already occupy adjacent ground, and how ACPM relates to each — rather than letting the prior-art picture surface for the first time during external review.
 
-The closest **domain-specific** precedent is **draft-sunyi-hacp-protocol-00** ("HACP: A Capability-Contract Protocol for AI Agents and Edge Hardware"), an active IETF individual draft. HACP is a JSON-RPC 2.0 protocol that lets an LLM agent discover, plan, execute, observe, and audit operations against *physical edge hardware* (GPIO, I2C, UART, sensors) through a security-checked daemon. Its capability model is close in spirit to ACPM's `capabilities[]` + `trust.level`: a server registers an immutable set of tools at startup via `tool.list`, each carrying a risk level from 0 to 3, and a session is capped at a configured maximum risk level — a session "MUST NOT execute a tool whose risk_level exceeds the session's configured maximum." That is genuinely the same underlying idea ACPM generalizes — "declare what this thing can do, and at what risk/trust tier, before you rely on it" — but HACP is narrowly scoped to hardware control, statically declared with no dynamic capability negotiation, and organized around risk tiers rather than ACPM's broader trust/cost/SLA/delegation combination. HACP is cited here as a narrow, complementary precedent for capability-contract thinking, not a competing general-purpose effort.
+The closest **domain-specific** precedent is **draft-sunyi-hacp-protocol-00** ("HACP: A Capability-Contract Protocol for AI Agents and Edge Hardware"), an individual Internet-Draft that expired in November 2026. HACP is a JSON-RPC 2.0 protocol that lets an LLM agent discover, plan, execute, observe, and audit operations against *physical edge hardware* (GPIO, I2C, UART, sensors) through a security-checked daemon. Its capability model is close in spirit to ACPM's `capabilities[]` + `trust.level`: a server registers an immutable set of tools at startup via `tool.list`, each carrying a risk level from 0 to 3, and a session is capped at a configured maximum risk level — a session "MUST NOT execute a tool whose risk_level exceeds the session's configured maximum." That is genuinely the same underlying idea ACPM generalizes — "declare what this thing can do, and at what risk/trust tier, before you rely on it" — but HACP is narrowly scoped to hardware control, statically declared with no dynamic capability negotiation, and organized around risk tiers rather than ACPM's broader trust/cost/SLA/delegation combination. HACP is cited here as a narrow, complementary precedent for capability-contract thinking, not a competing general-purpose effort.
 
-The closest **discovery-metadata** precedent is still forming rather than shipped: the Model Context Protocol's own roadmap (as published at modelcontextprotocol.io/development/roadmap, dated 2026-03-05) lists, under "Transport Evolution and Scalability," a planned **"MCP Server Cards"** effort — "a standard for exposing structured server metadata via a `.well-known` URL, so browsers, crawlers, and registries can discover a server's capabilities without connecting to it," attributed to a "Server Card WG" that the roadmap says is coordinating with "the broader industry AI-catalog effort." This is directly adjacent to ACPM's `subject_type: "platform"` / `subject_type: "tool"` profile concept: both are machine-readable, `.well-known`-style capability/metadata documents meant for discovery without a live connection. The honest, useful framing is not "ACPM vs. MCP Server Cards" but superset-and-instance: MCP Server Cards are scoped specifically to MCP servers, while ACPM is protocol-agnostic and covers agent/platform/tool/model profiles plus cost, SLA, trust, and delegation that a server card is not designed to express. An ACPM `tool`-type profile describing an MCP server **SHOULD** be designed so that its capability- and protocol-relevant fields are exportable as, or trivially mappable to, a future MCP Server Card, rather than requiring a separate, redundant description. Because the Server Card WG appears to have only just been chartered as of the cited roadmap snapshot, this mapping is necessarily provisional — re-check modelcontextprotocol.io/development/roadmap for published Server Card text before ACPM finalizes any concrete compatibility claim.
+**MCP Server Cards** are the closest **discovery-metadata** precedent. The extension (SEP-2127, final, extensions track) defines a static JSON document that describes an MCP server's identity, endpoints and supported protocol versions, so that a client can find and configure a server without connecting to it. The recommended location is `<streamable-http-url>/server-card`, and an AI Catalog at `/.well-known/ai-catalog.json` can list several. Server Cards deliberately leave out tools, resources and prompts, because those can differ per user and change over time; a client obtains them from the server itself. That makes the two documents complementary: a Server Card says *where a server is and how to reach it*, while an ACPM profile says *what a subject offers and on what terms*. An ACPM `tool` profile of an MCP server shares only the identity fields with its Server Card. Publishers SHOULD keep those consistent, for example by using the Server Card's URL as `subject.homepage` or linking it through an `x-` extension key. ACPM's `capabilities[]`, `trust`, `cost_profile` and `sla` have no counterpart there.
 
 The closest **supply-chain** precedent is the **Agent Bill of Materials (AgBOM)** concept referenced by OWASP's Agent Observability Standard (AOS) project (aos.owasp.org), which proposes inventorying what an agent or system is built from — models, tools, dependencies — using existing software-supply-chain formats such as CycloneDX, SPDX, and SWID. AgBOM overlaps with ACPM's `subject`/`tools[]`/`models[]` declarative inventory angle, but its center of gravity is different: AgBOM is about supply-chain provenance and inventory (what is *inside* this thing, for vulnerability and license tracking), while ACPM is about runtime capability, trust, cost, and SLA declaration (what this thing can *do*, and under what trust and cost terms it can be relied on). The two are complementary rather than competing; an ACPM profile's `subject.sc_refs[]` MAY point at a companion AgBOM document for the supply-chain detail ACPM itself does not try to capture.
 
-A newly identified individual draft, **draft-aevum-agentcard** (IETF, no WG, no stream, June 2026), is the closest match yet found to ACPM's space. It defines a machine-readable Agent Card with ULID identity, dot-namespaced capabilities, endpoint specifications, and energy-cost pricing. It has no WG adoption, no stream assignment, and is at "I-D Exists" IESG state — an individual submission with no standardisation track. It does not cover trust attestation posture, SLA commitments, delegation rules, or cross-domain applicability (agent/platform/tool/model); ACPM's scope remains broader. This draft should be cited in the comparison table if and when ACPM is submitted to the IETF Datatracker.
+Among Internet-Drafts, **draft-aevum-agentcard** ("AgentCard", April 2026, expired October 2026) came closest to ACPM: a JSON document with ULID identity, dot-namespaced capabilities, endpoints and resource pricing. It has no trust attestation, SLA or delegation rules, and describes agents only. **draft-wolfe-faf-agent** ("FAFA", June 2026, active) defines a YAML document for an agent's identity, capabilities, endpoints and prohibitions, to be projected onto A2A Agent Cards and MCP Server Cards. It has no cost, SLA or attestation model.
 
-Taken together, no found existing standard does what ACPM's core combination does: a single, vendor-neutral, cross-domain (agent/platform/tool/model) profile combining capability support level, trust/attestation, cost, SLA, and delegation rules in one document. The closest individual pieces — draft-aevum-agentcard's capability declarations, HACP's risk tiers, MCP Server Cards' discovery metadata, AgBOM's inventory model — each cover one facet of this narrowly and within a single domain. This section states that plainly rather than overselling: the *pieces* of ACPM's idea exist elsewhere; what is actually new is the combination, and the fact that it is meant to apply uniformly across agents, platforms, tools, and models rather than to one of those at a time.
+As of December 2026 we have not found another standard with ACPM's combination: a single, vendor-neutral, cross-domain (agent/platform/tool/model) profile combining capability support level, trust/attestation, cost, SLA, and delegation rules in one document. The closest individual pieces — draft-aevum-agentcard's capability declarations, HACP's risk tiers, FAFA's identity and capability passport, MCP Server Cards' discovery metadata, AgBOM's inventory model — each cover part of this. The *pieces* of ACPM's idea exist elsewhere; what it adds is the combination, and the fact that it is meant to apply uniformly across agents, platforms, tools, and models rather than to one of those at a time.
 
 **Comparison: domain-adjacent efforts (informative)**
 
 | Effort | Scope | Overlap with ACPM | Relationship |
 |--------|-------|--------------------|---------------|
-| **HACP** (draft-sunyi-hacp-protocol-00) | JSON-RPC capability-contract protocol for LLM agents controlling physical edge hardware (GPIO/I2C/UART/sensors), with static per-session risk-level caps (0–3). | Capability declaration + trust/risk-tier gating, in spirit identical to ACPM's `capabilities[]` + `trust.level`. | Narrow, complementary precedent. Hardware-only; no cost, SLA, or delegation model. Not a competing general-purpose effort. |
-| **MCP Server Cards** (planned, MCP roadmap, 2026-03-05) | `.well-known`-hosted structured metadata for MCP servers, for discovery without connecting. Owned by a newly forming Server Card WG. | Discovery-oriented capability/metadata document, same `.well-known` publication pattern as an ACPM `tool`/`platform` profile. | ACPM as superset / general case; Server Cards as the MCP-specific instance. An ACPM `tool` profile for an MCP server SHOULD be designed to be exportable as, or mappable to, a future Server Card. Still forming — re-check modelcontextprotocol.io/development/roadmap before finalizing compatibility claims. |
+| **HACP** (draft-sunyi-hacp-protocol-00, expired) | JSON-RPC capability-contract protocol for LLM agents controlling physical edge hardware (GPIO/I2C/UART/sensors), with static per-session risk-level caps (0–3). | Capability declaration + trust/risk-tier gating, in spirit identical to ACPM's `capabilities[]` + `trust.level`. | Narrow, complementary precedent. Hardware-only; no cost, SLA, or delegation model. Not a competing general-purpose effort. |
+| **MCP Server Cards** (SEP-2127, final, extensions track) | Static JSON metadata for an MCP server: identity, endpoints, protocol versions. Found at `<streamable-http-url>/server-card` or through an AI Catalog. | Identity of an MCP server described by an ACPM `tool` profile. | Complementary. Server Cards deliberately exclude tools and capabilities, so only identity fields map. |
 | **AgBOM** (OWASP Agent Observability Standard project, aos.owasp.org; builds on CycloneDX/SPDX/SWID) | Supply-chain inventory of what an agent/system is built from (models, tools, dependencies), for vulnerability and license tracking. | Declarative inventory overlap with ACPM's `subject`/`tools[]`/`models[]`. | Complementary, different center of gravity: AgBOM = what's inside (provenance), ACPM = what it can do and under what trust/cost/SLA terms (runtime offering). `sc_refs[]` MAY point at a companion AgBOM document. |
-| **draft-aevum-agentcard** (IETF individual I-D, no WG, June 2026) | Machine-readable Agent Card: ULID identity, dot-namespaced capabilities, endpoint specs, energy-cost pricing. | Closest found prior art to ACPM's capability+cost declaration. | Individual I-D, no stream, no WG adoption. Missing: trust attestation posture, SLA, delegation rules, multi-subject-type scope. ACPM is the broader superset; cite this draft in Datatracker submission. |
+| **draft-aevum-agentcard** (individual Internet-Draft, April 2026, expired) | JSON Agent Card: ULID identity, dot-namespaced capabilities, endpoints, resource pricing. | Capability and cost declaration. | Agents only. No trust attestation, SLA or delegation rules. |
+| **draft-wolfe-faf-agent** (individual Internet-Draft, June 2026, active) | YAML document: agent identity, capabilities, endpoints, prohibitions. | Capability declaration. | Agents only. No cost, SLA or attestation model. |
 
 | ACPM concept | Maps to / inspired by |
 |--------------|------------------------|
@@ -301,8 +302,8 @@ Taken together, no found existing standard does what ACPM's core combination doe
 | `capabilities[]` with `support` levels | NIST capability maturity model style staged assessment (native/emulated/partial/none as a simplified maturity axis); OCI image manifest layers (declaring what is actually present, not just intended). |
 | `tools[]`, `models[]` | Cloud provider "service catalog" schemas (AWS Service Catalog, Azure Marketplace listings) that enumerate what a service exposes and its limits. |
 | `trust` block | A2A Agent Card's minimal capability/identity advertisement, extended with an explicit attestation and sandbox model that the Agent Card does not specify. |
-| `tools[].protocol` negotiation | MCP server capability negotiation (the `initialize` handshake) — ACPM's `tools[]` is a static, publishable analogue of that runtime negotiation. |
-| `delegation_rules[]` + Condition | SC-006 AAIF's Condition type (§V), reused verbatim; conceptually similar to OPA/Rego-style policy rules but scoped specifically to delegation between profiled subjects. |
+| `tools[].protocol` negotiation | MCP capability discovery (the `server/discover` method since revision 2026-07-28, which removed the earlier `initialize` handshake) — ACPM's `tools[]` is a static, publishable analogue of that runtime exchange. |
+| `delegation_rules[]` + Condition | SC-006 ADEF's Condition type (§V), reused verbatim; conceptually similar to OPA/Rego-style policy rules but scoped specifically to delegation between profiled subjects. |
 
 ---
 
@@ -311,15 +312,16 @@ Taken together, no found existing standard does what ACPM's core combination doe
 | Version | Date | Change |
 |---------|------|--------|
 | 1.0.0 | 2026-06-16 | Initial public draft. Full field dictionary: subject, capabilities, tools, models, memory, trust, cost_profile, sla, delegation_rules, compliance, provenance. Conformance levels Basic→Tooled→Trusted→Priced→Enterprise. |
+| 1.0.1 | Unreleased | Documentation only: SC-006 renamed from AAIF to ADEF, MCP and prior-art references updated (§J). The schema rules are unchanged. |
 
-See [CHANGELOG.md](CHANGELOG.md) for the field-by-field breakdown of this initial release.
+See [CHANGELOG.md](CHANGELOG.md) for the field-by-field breakdown.
 
 ---
 
 ## L. FAQ
 
-**Does ACPM replace AAIF or AREG?**
-No. AAIF (SC-006) defines how to run an agent; AREG (SC-013) defines how to discover one in a registry. ACPM defines what a subject offers — capabilities, trust, cost, SLA, delegation. They compose; none of the three requires the others to be useful on its own.
+**Does ACPM replace ADEF or AREG?**
+No. ADEF (SC-006) defines how to run an agent; AREG (SC-013) defines how to discover one in a registry. ACPM defines what a subject offers — capabilities, trust, cost, SLA, delegation. They compose; none of the three requires the others to be useful on its own.
 
 **Can a profile lie about its `trust.level`?**
 Yes, nothing in the schema prevents it. ACPM specifies the *shape* of a trust claim, not a verification mechanism. A consuming platform that needs assurance MUST do its own verification (checking `attestation.evidence_url`, requiring a signature it can verify, etc.). See SECURITY.md.
@@ -334,7 +336,7 @@ Publish one profile per tier, or publish the dominant tier in `cost_profile` and
 This is a known gap (§G). v1.0.0 ships without it to keep the schema small; track or open an issue if you need it before the next MINOR release.
 
 **What capability id should I use for a brand-new feature with no existing namespace?**
-Pick the closest dot-namespace prefix (`tool.*`, `memory.*`, `orchestration.*`, `vision.*`, `audio.*`, `reasoning.*`, `auth.*`, `state.*`, or a new top-level prefix) and document it in `notes`. ACPM v1.0.0 does not yet have a community registry like AAIF's `registries/` (see CHANGELOG.md and the gaps noted throughout this document) — that is a candidate for a future MINOR version.
+Pick the closest dot-namespace prefix (`tool.*`, `memory.*`, `orchestration.*`, `vision.*`, `audio.*`, `reasoning.*`, `auth.*`, `state.*`, or a new top-level prefix) and document it in `notes`. ACPM v1.0.0 does not yet have a community registry like ADEF's `registries/` (see CHANGELOG.md and the gaps noted throughout this document) — that is a candidate for a future MINOR version.
 
 ---
 
@@ -349,13 +351,15 @@ Pick the closest dot-namespace prefix (`tool.*`, `memory.*`, `orchestration.*`, 
 
 ### Informative references
 
-- **[SC-006]** Schema Commons, "Autonomous Agent Interchange Format — SPECIFICATION.md", https://github.com/Observalytics-SL/SC-006/.
-- **[SC-013]** Schema Commons, "Agent Registry Protocol — README.md", https://github.com/Observalytics-SL/SC-013/.
-- **[MCP]** Anthropic, "Model Context Protocol", 2024, https://modelcontextprotocol.io.
-- **[A2A]** "Agent2Agent Protocol", https://a2aprotocol.ai (or successor specification location).
+- **[SC-006]** Schema Commons, "Agent Definition and Exchange Format (ADEF)", https://github.com/Observalytics-SL/adef. Up to version 3.4 it was called AAIF (Autonomous Agent Interchange Format).
+- **[SC-013]** Schema Commons, "Agent Registry (AREG)", https://github.com/Observalytics-SL/areg.
+- **[MCP]** "Model Context Protocol", revision 2026-07-28, https://modelcontextprotocol.io/specification/2026-07-28.
+- **[A2A]** "Agent2Agent Protocol", https://github.com/a2aproject/A2A.
 - **[SPDX]** Linux Foundation, "SPDX License List", https://spdx.org/licenses/.
-- **[HACP]** Sun, Y., "HACP: A Capability-Contract Protocol for AI Agents and Edge Hardware", draft-sunyi-hacp-protocol-00 (Work in Progress), IETF Individual Submission, 2026.
-- **[MCP-ROADMAP]** Anthropic / Model Context Protocol contributors, "Development Roadmap", 2026-03-05, https://modelcontextprotocol.io/development/roadmap.
+- **[HACP]** Sun, Y., "HACP: A Capability-Contract Protocol for AI Agents and Edge Hardware", Internet-Draft, draft-sunyi-hacp-protocol-00 (expired), 2026.
+- **[MCP-SERVER-CARD]** Model Context Protocol, "SEP-2127: MCP Server Cards", https://github.com/modelcontextprotocol/experimental-ext-server-card.
+- **[AGENTCARD]** Tsoi, K., "AgentCard: A Framework-Neutral Identity and Capability Declaration Format for Agent-to-Agent Communication", Internet-Draft, draft-aevum-agentcard-00 (expired), 2026.
+- **[FAFA]** Wolfe, J., "FAFA: A Declarative Agent Capability Format", Internet-Draft, draft-wolfe-faf-agent-01 (work in progress), 2026.
 - **[OWASP-AOS]** OWASP, "Agent Observability Standard (AOS) project — Agent Bill of Materials (AgBOM)", https://aos.owasp.org. AgBOM builds on existing software-supply-chain inventory formats (CycloneDX, SPDX, SWID).
 
 ### Author / editor

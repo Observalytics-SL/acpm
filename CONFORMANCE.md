@@ -1,6 +1,6 @@
 # ACPM Conformance & Self-Certification
 
-> **How a profile (or a platform consuming profiles) proves it "speaks ACPM."** Conformance is per-level and self-certified — the same model SC-006 AAIF uses. There is no gatekeeper; credibility comes from the claim being checkable against this document and the schema. Normative level definitions are in [SPECIFICATION §I](SPECIFICATION.md).
+> **How a profile (or a platform consuming profiles) proves it "speaks ACPM."** Conformance is per-level and self-certified — the same model SC-006 ADEF uses. There is no gatekeeper; credibility comes from the claim being checkable against this document and the schema. Normative level definitions are in [SPECIFICATION §I](SPECIFICATION.md).
 
 ## 1. Pick a level
 
@@ -21,17 +21,17 @@ Most profiles should target **Tooled** or **Trusted** first. **Enterprise** requ
 The schema-level check that exists today:
 
 ```bash
-python ../tools/validate.py SC-014-agent-capability-profile-model
+python tools/validate.py
 ```
 
 This confirms the profile is well-formed JSON Schema 2020-12 conformant to `profile.schema.json`. It does **not** yet check the level-specific predicates in the table above — that check is currently manual (read the table, check your document against it).
 
 ## 3. What's planned but not yet shipped
 
-Unlike SC-006, which has a working `schema/conformance-report.schema.json`, a `/.well-known/aaif-conformance.json` publication convention, and a `tools/test_conformance.py` corpus, **ACPM does not yet have any of that tooling**. This is being honest about the current state, not a hidden roadmap:
+Unlike SC-006, which has a working `schema/conformance-report.schema.json`, a `/.well-known/adef-conformance.json` publication convention, and a `tools/test_conformance.py` corpus, **ACPM does not yet have any of that tooling**. This is being honest about the current state, not a hidden roadmap:
 
 - **Planned:** `schema/conformance-report.schema.json` — a machine-readable report naming the claimed level, the subject's `profile_id`, and a test-suite result, publishable at a well-known path (candidate: `/.well-known/acpm-conformance.json`).
-- **Planned:** a level-predicate test corpus (`tests/conformance/valid/` and `invalid/` fixtures) comparable to AAIF's, so level claims become machine-checkable rather than self-attested by reading the table above.
+- **Planned:** a level-predicate test corpus (`tests/conformance/valid/` and `invalid/` fixtures) comparable to ADEF's, so level claims become machine-checkable rather than self-attested by reading the table above.
 - **Not planned (by design):** any cryptographic verification of `trust.attestation` or `provenance.signature` as part of ACPM tooling itself — see [SECURITY.md](SECURITY.md). ACPM defines the *shape* of these claims; verifying them is a consuming platform's responsibility.
 
 If you need the report format or test corpus now, open an issue — it is the most-requested next increment for this standard.

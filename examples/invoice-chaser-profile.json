@@ -2,7 +2,7 @@
   "x-sc-schema": "profile.schema.json",
   "sc_standard": "SC-014",
   "sc_version": "1.0.0",
-  "profile_id": "b2c3d4e5-0001-4000-8000-profile000001",
+  "profile_id": "b2c3d4e5-0001-4000-8000-000000000001",
   "subject": {
     "subject_type": "agent",
     "name": "Invoice Chaser",
@@ -10,7 +10,7 @@
     "version": "1.2.0",
     "homepage": "https://rivera-consulting.example.com/agents/invoice-chaser",
     "sc_refs": [
-      { "standard": "SC-006", "id": "a1b2c3d4-0001-4000-8000-invoice000001" }
+      { "standard": "SC-006", "id": "a1b2c3d4-0001-4000-8000-000000000001" }
     ]
   },
   "capabilities": [

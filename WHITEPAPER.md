@@ -367,7 +367,7 @@ ACPM v1.0.1 is a Proposed Standard in Schema Commons, licensed CC BY 4.0. The sc
 
 [2] Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words," BCP 14, RFC 8174, IETF, May 2017. https://www.rfc-editor.org/rfc/rfc8174
 
-[3] Leach, P., Mealling, M., and R. Salz, "A Universally Unique IDentifier (UUID) URN Namespace," RFC 4122, IETF, July 2005. https://www.rfc-editor.org/rfc/rfc4122
+[3] Davis, K., Peabody, B., and P. Leach, "Universally Unique IDentifiers (UUIDs)," RFC 9562, IETF, May 2024. https://www.rfc-editor.org/rfc/rfc9562
 
 [4] Wright, A., Andrews, H., Hutton, B., and G. Dennis, "JSON Schema: A Media Type for Describing JSON Documents," Internet-Draft draft-bhutton-json-schema-01, IETF, December 2020. https://json-schema.org/draft/2020-12
 
@@ -377,7 +377,7 @@ ACPM v1.0.1 is a Proposed Standard in Schema Commons, licensed CC BY 4.0. The sc
 
 [7] "Model Context Protocol," revision 2026-07-28. https://modelcontextprotocol.io/specification/2026-07-28
 
-[8] Model Context Protocol, "SEP-2127: MCP Server Cards," 2026. https://github.com/modelcontextprotocol/experimental-ext-server-card
+[8] Model Context Protocol, "SEP-2127: MCP Server Cards," 2026. https://github.com/modelcontextprotocol/ext-server-card
 
 [9] Sun, Y., "HACP: A Capability-Contract Protocol for AI Agents and Edge Hardware," Internet-Draft draft-sunyi-hacp-protocol-00 (expired), 2026.
 

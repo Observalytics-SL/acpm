@@ -1,6 +1,6 @@
 # SC-014 · ACPM — Agent Capability and Profile Model — Specification
 
-- **Standard:** SC-014 · **Acronym:** ACPM · **Version:** 1.0.0 (Proposed) · **License:** CC BY 4.0
+- **Standard:** SC-014 · **Acronym:** ACPM · **Version:** 1.0.1 (Proposed) · **License:** CC BY 4.0
 
 ---
 
@@ -346,7 +346,7 @@ Pick the closest dot-namespace prefix (`tool.*`, `memory.*`, `orchestration.*`, 
 
 - **[RFC 2119]** Bradner, S., "Key words for use in RFCs to Indicate Requirement Levels", BCP 14, RFC 2119, 1997.
 - **[RFC 8174]** Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words", BCP 14, RFC 8174, 2017.
-- **[RFC 4122]** Leach, P., Mealling, M., and R. Salz, "A Universally Unique IDentifier (UUID) URN Namespace", RFC 4122, 2005.
+- **[RFC 9562]** Davis, K., Peabody, B., and P. Leach, "Universally Unique IDentifiers (UUIDs)", RFC 9562, 2024. Obsoletes RFC 4122.
 - **[JSON-SCHEMA]** Wright, A., et al., "JSON Schema: A Media Type for Describing JSON Documents", Draft 2020-12.
 
 ### Informative references
@@ -357,7 +357,7 @@ Pick the closest dot-namespace prefix (`tool.*`, `memory.*`, `orchestration.*`, 
 - **[A2A]** "Agent2Agent Protocol", https://github.com/a2aproject/A2A.
 - **[SPDX]** Linux Foundation, "SPDX License List", https://spdx.org/licenses/.
 - **[HACP]** Sun, Y., "HACP: A Capability-Contract Protocol for AI Agents and Edge Hardware", Internet-Draft, draft-sunyi-hacp-protocol-00 (expired), 2026.
-- **[MCP-SERVER-CARD]** Model Context Protocol, "SEP-2127: MCP Server Cards", https://github.com/modelcontextprotocol/experimental-ext-server-card.
+- **[MCP-SERVER-CARD]** Model Context Protocol, "SEP-2127: MCP Server Cards", https://github.com/modelcontextprotocol/ext-server-card.
 - **[AGENTCARD]** Tsoi, K., "AgentCard: A Framework-Neutral Identity and Capability Declaration Format for Agent-to-Agent Communication", Internet-Draft, draft-aevum-agentcard-00 (expired), 2026.
 - **[FAFA]** Wolfe, J., "FAFA: A Declarative Agent Capability Format", Internet-Draft, draft-wolfe-faf-agent-01 (work in progress), 2026.
 - **[OWASP-AOS]** OWASP, "Agent Observability Standard (AOS) project — Agent Bill of Materials (AgBOM)", https://aos.owasp.org. AgBOM builds on existing software-supply-chain inventory formats (CycloneDX, SPDX, SWID).

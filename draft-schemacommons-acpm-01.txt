@@ -817,8 +817,8 @@ Internet-Draft                    ACPM                     December 2026
 
    [MCP-SERVER-CARD]
               Model Context Protocol, "SEP-2127: MCP Server Cards",
-              2026, <https://github.com/modelcontextprotocol/
-              experimental-ext-server-card>.
+              2026,
+              <https://github.com/modelcontextprotocol/ext-server-card>.
 
    [I-D.aevum-agentcard]
               Tsoi, K., "AgentCard: A Framework-Neutral Identity and

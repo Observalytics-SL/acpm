@@ -25,6 +25,7 @@ Documentation only. The schema accepts and rejects the same documents as 1.0.0; 
 
 - Example identifiers that were not valid UUIDs.
 - Links to A2A, SC-006 and SC-013, and the validation command in CONFORMANCE.
+- The UUID reference is RFC 9562, which obsoletes RFC 4122. The MCP Server Cards link follows the repository's new name. The version in the SPECIFICATION header.
 
 ---
 

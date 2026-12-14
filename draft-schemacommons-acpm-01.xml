@@ -839,7 +839,7 @@ CapabilityProfile (root)
         </reference>
 
         <reference anchor="MCP-SERVER-CARD"
-                   target="https://github.com/modelcontextprotocol/experimental-ext-server-card">
+                   target="https://github.com/modelcontextprotocol/ext-server-card">
           <front>
             <title>SEP-2127: MCP Server Cards</title>
             <author>

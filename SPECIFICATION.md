@@ -351,7 +351,7 @@ As of December 2026 we have not found another standard with ACPM's combination: 
 | Version | Date | Change |
 |---------|------|--------|
 | 1.0.0 | 2026-06-16 | Initial public draft. Full field dictionary: subject, capabilities, tools, models, memory, trust, cost_profile, sla, delegation_rules, compliance, provenance. Conformance levels Basic→Tooled→Trusted→Priced→Enterprise. |
-| 1.1.0 | Unreleased | `track_record[]` with observed outcomes from SC-006 outcome summaries (§N); `provenance.signatures[]` in the signature format of SC-006 (§F); `subject.identifiers[]`; `sla.basis`; compliance values shared with SC-006 (§E). SC-006 renamed from AAIF to ADEF, MCP and prior-art references updated (§J). Backward-compatible: every 1.0 profile is a valid 1.1 profile. |
+| 1.1.0 | 2026-12-15 | `track_record[]` with observed outcomes from SC-006 outcome summaries (§N); `provenance.signatures[]` in the signature format of SC-006 (§F); `subject.identifiers[]`; `sla.basis`; compliance values shared with SC-006 (§E). SC-006 renamed from AAIF to ADEF, MCP and prior-art references updated (§J). Backward-compatible: every 1.0 profile is a valid 1.1 profile. |
 
 See [CHANGELOG.md](CHANGELOG.md) for the field-by-field breakdown.
 

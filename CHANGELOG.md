@@ -11,7 +11,7 @@ A **PATCH** version increment means clarifications, documentation fixes, or non-
 
 ---
 
-## [1.1.0] — Unreleased
+## [1.1.0] — 2026-12-15
 
 Backward-compatible: every 1.0 profile is a valid 1.1 profile. All additions are optional.
 

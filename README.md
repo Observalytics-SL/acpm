@@ -1,6 +1,6 @@
 # SC-014 · ACPM — Agent Capability and Profile Model
 
-[![Schema Commons Standard](assets/schema-commons-badge.svg)](https://github.com/Observalytics-SL) ![Status Proposed](https://img.shields.io/badge/status-proposed-orange) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20845320.svg)](https://doi.org/10.5281/zenodo.20845320) [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff) [![IETF I-D](https://img.shields.io/badge/IETF%20I--D-draft--schemacommons--acpm--01-9cf)](https://datatracker.ietf.org/doc/draft-schemacommons-acpm/) [![CI](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml/badge.svg)](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml)
+[![Schema Commons Standard](assets/schema-commons-badge.svg)](https://github.com/Observalytics-SL) ![Status Proposed](https://img.shields.io/badge/status-proposed-orange) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20845319.svg)](https://doi.org/10.5281/zenodo.20845319) [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff) [![IETF I-D](https://img.shields.io/badge/IETF%20I--D-draft--schemacommons--acpm--01-9cf)](https://datatracker.ietf.org/doc/draft-schemacommons-acpm/) [![CI](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml/badge.svg)](https://github.com/Observalytics-SL/acpm/actions/workflows/validate.yml)
 
 > **A structured capability profile for AI agents, platforms, tools, and models.** [SC-006 ADEF](https://github.com/Observalytics-SL/adef) (formerly AAIF) defines how to *run* a portable agent. [SC-013 AREG](https://github.com/Observalytics-SL/areg) defines how to *discover* one in a registry. ACPM defines what it *offers* — a machine-readable document declaring capabilities, trust posture, cost structure, SLA, and delegation rules in a form registries and orchestrators can compare directly.
 
@@ -53,7 +53,7 @@ ACPM does not replace SC-006 (ADEF) or SC-013 AREG; it sits alongside them as th
 
 ## Citation, conformance, and extensibility
 
-- **Cite it.** [`CITATION.cff`](CITATION.cff) + a placeholder Zenodo DOI.
+- **Cite it.** [`CITATION.cff`](CITATION.cff) + a Zenodo DOI.
 - **Self-certify conformance.** Pick a level from the table below and check your profile against it; see [CONFORMANCE.md](CONFORMANCE.md). The self-certification report format is **planned, not yet shipped** — see CONFORMANCE.md for what exists today versus what's still on paper.
 - **Report issues safely.** [SECURITY.md](SECURITY.md) defines the threat model (mostly: nothing here is cryptographically enforced) and disclosure process.
 - **Extend without forking.** The `^x-` namespace and `_comment` root key (mirrored from SC-006) let tools attach metadata without breaking strict validation.

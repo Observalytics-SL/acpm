@@ -1,7 +1,7 @@
 # Agent Capability and Profile Model (ACPM): A Vendor-Neutral Standard for Capability, Trust, Cost, and SLA Declaration in Multi-Agent Systems
 
 **Bob van Bussel**
-Observalytics SL · bob@observalytics.com
+Observalytics SL · info@observalytics.com
 Schema Commons Working Group
 June 2026
 

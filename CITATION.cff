@@ -30,7 +30,7 @@ authors:
 license: CC-BY-4.0
 version: "1.1.0"
 date-released: 2026-12-15
-doi: "10.5281/zenodo.20845319"
+doi: "10.5281/zenodo.25232400"
 repository-code: "https://github.com/Observalytics-SL/acpm"
 url: "https://schemacommons.org/SC-014"
 identifiers:
@@ -38,8 +38,11 @@ identifiers:
     value: "SC-014"
     description: "Schema Commons standard identifier."
   - type: doi
-    value: "10.5281/zenodo.20845319"
-    description: "Zenodo concept DOI for all versions; resolves to the latest."
+    value: "10.5281/zenodo.25232400"
+    description: "Zenodo concept DOI for all versions from 1.1.0 on; resolves to the latest."
+  - type: doi
+    value: "10.5281/zenodo.25232401"
+    description: "Zenodo archive of version 1.1.0."
   - type: doi
     value: "10.5281/zenodo.20845320"
     description: "Zenodo archive of version 1.0.0."

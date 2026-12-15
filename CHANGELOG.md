@@ -11,6 +11,11 @@ A **PATCH** version increment means clarifications, documentation fixes, or non-
 
 ---
 
+## [Unreleased]
+
+### Documentation
+- `README.md`: lists the Zenodo DOI of the earlier version, 1.0.0, next to the current one. Zenodo archived this release as a new record, so its page does not link to the earlier version.
+
 ## [1.1.0] — 2026-12-15
 
 Backward-compatible: every 1.0 profile is a valid 1.1 profile. All additions are optional.

@@ -53,7 +53,7 @@ ACPM does not replace SC-006 (ADEF) or SC-013 AREG; it sits alongside them as th
 
 ## Citation, conformance, and extensibility
 
-- **Cite it.** [`CITATION.cff`](CITATION.cff) + a Zenodo DOI.
+- **Cite it.** [`CITATION.cff`](CITATION.cff), or the Zenodo DOI [10.5281/zenodo.25232400](https://doi.org/10.5281/zenodo.25232400), which covers 1.1.0 and later and resolves to the latest version. Zenodo keeps the earlier version as a separate record: 1.0.0 is [10.5281/zenodo.20845320](https://doi.org/10.5281/zenodo.20845320).
 - **Self-certify conformance.** Pick a level from the table below and check your profile against it; see [CONFORMANCE.md](CONFORMANCE.md). The self-certification report format is **planned, not yet shipped** — see CONFORMANCE.md for what exists today versus what's still on paper.
 - **Report issues safely.** [SECURITY.md](SECURITY.md) defines the threat model (mostly: nothing here is cryptographically enforced) and disclosure process.
 - **Extend without forking.** The `^x-` namespace and `_comment` root key (mirrored from SC-006) let tools attach metadata without breaking strict validation.
